@@ -1,8 +1,9 @@
 import { useState } from "react";
+import { Link } from "react-router-dom"
 
 const VehicleCard = ({ vehicle }) => {
     const [detailsViewed, setDetailsViewed] = useState(false)
-    const [reserve , setReserved] = useState(false)
+    const [reserve, setReserved] = useState(false)
 
     const handleDetails = () => {
         if (!detailsViewed) {
@@ -15,7 +16,7 @@ const VehicleCard = ({ vehicle }) => {
     const handlePurchase = () => {
         console.log("pressed")
         if (!reserve) {
-           setReserved(true)
+            setReserved(true)
         } else {
             setReserved(false)
         }
@@ -27,7 +28,9 @@ const VehicleCard = ({ vehicle }) => {
             <h3>{vehicle.Carname}</h3>
             <p>{vehicle.Year}</p>
             <p>{vehicle.Price}</p>
-            <button onClick={handleDetails}>{!detailsViewed ? "View details" : "Close details"}</button>
+            <Link to={`/vehicle/${vehicle.id}`} className="detailsButton">
+                View Details
+            </Link>
 
             <ul> {detailsViewed ? vehicle.features.map((feature, index) => {
                 return (

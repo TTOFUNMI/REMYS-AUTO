@@ -1,4 +1,5 @@
-import { useState } from 'react'
+
+import { Routes, Route } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Vehicles from './components/Vehicles'
@@ -7,20 +8,35 @@ import Contacts from './components/Contact'
 import FAQ from './components/FAQ'
 import ContactForm from './components/Contactform'
 import Newsletter from './components/Newsletter'
+import Footer from './components/Footer'
+import VehicleDetails from './components/VehicleDetails'
+
+function Home() {
+  return (
+    <>
+      <Hero />
+      <div className="content">
+        <Vehicles />
+        <WhyChooseRemyAutos />
+        <Contacts />
+        <FAQ />
+        <ContactForm />
+        <Newsletter />
+        <Footer />
+      </div>
+    </>
+  )
+}
 
 function App() {
- return (
-    <div className='thePage'>
-    <Navbar />
-    <Hero />
-    <div className='content'>
-    <Vehicles />
-    <WhyChooseRemyAutos />
-    <Contacts />
-    <FAQ />
-    <ContactForm />
-    <Newsletter />
-    </div>
+  return (
+    <div className="thePage">
+      <Navbar />
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/vehicle/:id" element={<VehicleDetails />} />
+      </Routes>
     </div>
   )
 }

@@ -1,13 +1,42 @@
+
+import "./styles/Hero.css"
+
 const Hero = () => {
-    return (
-        <div className="hero" >
-            <div><h1>Find your next drive with ease.</h1>
-                <p>Explore quality vehicles selected for every journey</p>
-                <button>Explore Cars</button>
-            </div>
-            <div> <img className="heroImage" src="image/gle 63s.jpg" /></div>
+  return (
+    <section className="hero">
+      <div className="heroContent">
+        <p className="heroEyebrow">WELCOME TO REMY AUTOS</p>
+
+        <h1>
+          Find Your Next
+          <span> Drive.</span>
+        </h1>
+
+        <p className="heroDescription">
+          Discover quality vehicles, carefully selected to make
+          your next journey worthwhile.
+        </p>
+
+        <div className="heroActions">
+          <a href="#vehicles" className="heroPrimary">
+            Browse Vehicles
+          </a>
+
+          <a href="#contact" className="heroSecondary">
+            Contact Us
+          </a>
         </div>
-    )
+      </div>
+
+      <div className="heroVisual">
+        <img
+          className="heroImage"
+          src="image/gle 63s.jpg"
+          alt="Mercedes-Benz GLE 63 S"
+        />
+      </div>
+    </section>
+  )
 }
 
-export default Hero;
+export default Hero

@@ -1,29 +1,42 @@
-import { useState } from "react";
+
+import { useState } from "react"
+import "./styles/Newsletter.css"
 
 const Newsletter = () => {
-    const [signedUp, setSignedUp] = useState("")
-    const [emailInput,setEmailInput] = useState("")
+  const [emailInput, setEmailInput] = useState("")
 
-    const handleEmail = (e) => {
-        setEmailInput(e.target.value)
-    }
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    alert("Newsletter subscriptions will be available soon!")
+  }
 
-    const handleNewsLetter = () => {
-        if (emailInput) {
-           setSignedUp("You will now receive newletters") 
-        } else {
-            setSignedUp("Invalid Email or Email Not recgnised")
-        }       
-    }
+  return (
+    <section className="newsletterSection">
+      <div className="newsletterContent">
+        <p className="newsletterEyebrow">STAY IN THE LOOP</p>
+        <h2>Stay Ahead of the Market.</h2>
+        <p>
+          Be among the first to hear about new arrivals,
+          featured vehicles and updates from Remy Autos.
+        </p>
 
-    return (
-        <section className="newsletter">
-            <p>Sign up for Newsletter</p>
-            <input placeholder="Email...." type="email" onChange={handleEmail} value={emailInput}></input>
-            <p>{signedUp}</p>
-            <button onClick={handleNewsLetter}>Sign Up</button>
-        </section>
-    )
+        <form className="newsletterForm" onSubmit={handleSubmit}>
+          <input
+            type="email"
+            placeholder="Enter your email address"
+            value={emailInput}
+            onChange={(e) => setEmailInput(e.target.value)}
+            required
+          />
+          <button type="submit">Coming Soon</button>
+        </form>
+
+        <span className="newsletterNote">
+          Newsletter subscriptions are coming soon.
+        </span>
+      </div>
+    </section>
+  )
 }
 
-export default Newsletter;
+export default Newsletter

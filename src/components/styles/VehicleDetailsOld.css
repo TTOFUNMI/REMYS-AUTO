@@ -1,0 +1,276 @@
+
+.vehicleDetailsPage {
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 35px 5% 100px;
+  color: var(--text-color);
+}
+
+.backLink {
+  display: inline-block;
+  margin-bottom: 30px;
+  color: var(--text-color);
+  opacity: .7;
+  text-decoration: none;
+  font-size: 14px;
+  transition: opacity .3s ease;
+}
+
+.backLink:hover {
+  opacity: 1;
+}
+
+.vehicleShowcase {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.vehicleGallery {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  background: var(--card-bg);
+  box-shadow: 0 20px 60px rgba(0,0,0,.15);
+}
+
+.vehicleGallery img {
+  display: block;
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+
+.vehicleGallery:hover img {
+  transform: scale(1.035);
+}
+
+.stockBadge {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  padding: 10px 15px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 10px;
+  background: rgba(15,15,15,.65);
+  backdrop-filter: blur(15px);
+  color: white;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.vehicleInformation {
+  padding: 20px 0;
+}
+
+.vehicleEyebrow,
+.detailsSectionHeading p {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  opacity: .55;
+}
+
+.vehicleInformation h1 {
+  margin: 20px 0 8px;
+  font-size: clamp(35px, 4vw, 55px);
+  line-height: 1.1;
+  letter-spacing: -2px;
+}
+
+.vehicleYear {
+  font-size: 13px;
+  letter-spacing: 2px;
+  opacity: .6;
+}
+
+.vehiclePrice {
+  margin: 35px 0 20px;
+  font-size: clamp(25px, 3vw, 36px);
+  letter-spacing: -1px;
+}
+
+.vehicleStatus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.vehicleStatus span {
+  padding: 8px 13px;
+  border: 1px solid var(--card-border);
+  border-radius: 30px;
+  background: var(--card-bg);
+  font-size: 12px;
+}
+
+.vehicleDescription {
+  max-width: 480px;
+  margin: 28px 0;
+  font-size: 15px;
+  line-height: 1.9;
+  opacity: .7;
+}
+
+.vehicleEnquiryButton {
+  display: block;
+  width: fit-content;
+  padding: 16px 24px;
+  border: 1px solid var(--button-bg);
+  border-radius: 12px;
+  background: var(--button-bg);
+  color: var(--button-text);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  transition: transform .3s ease, opacity .3s ease;
+}
+
+.vehicleEnquiryButton:hover {
+  transform: translateY(-4px);
+  opacity: .85;
+}
+
+.vehicleStockInfo {
+  margin-top: 20px;
+  font-size: 12px;
+  opacity: .5;
+}
+
+.specificationSection,
+.featuresSection {
+  margin-top: 110px;
+}
+
+.detailsSectionHeading {
+  margin-bottom: 35px;
+}
+
+.detailsSectionHeading h2 {
+  margin: 12px 0;
+  font-size: clamp(27px, 3vw, 38px);
+  letter-spacing: -1px;
+}
+
+.specificationGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.specificationCard,
+.featureCard {
+  padding: 23px;
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  background: var(--card-bg);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  transition: transform .3s ease, border-color .3s ease;
+}
+
+.specificationCard:hover,
+.featureCard:hover {
+  transform: translateY(-4px);
+  border-color: var(--text-color);
+}
+
+.specificationCard span {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 12px;
+  opacity: .55;
+}
+
+.specificationCard strong {
+  font-size: 15px;
+}
+
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.featureCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.featureCard span {
+  font-weight: 800;
+  font-size: 17px;
+}
+
+@media (max-width: 1000px) {
+  .vehicleShowcase {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .vehicleGallery img {
+    height: 430px;
+  }
+
+  .specificationGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .vehicleDetailsPage {
+    padding: 25px 18px 65px;
+  }
+
+  .vehicleGallery {
+    border-radius: 17px;
+  }
+
+  .vehicleGallery img {
+    height: 260px;
+  }
+
+  .vehicleInformation h1 {
+    font-size: 35px;
+  }
+
+  .vehiclePrice {
+    margin: 25px 0 17px;
+  }
+
+  .vehicleEnquiryButton {
+    width: 100%;
+    text-align: center;
+  }
+
+  .specificationSection,
+  .featuresSection {
+    margin-top: 70px;
+  }
+
+  .specificationGrid {
+    gap: 10px;
+  }
+
+  .specificationCard {
+    padding: 16px 12px;
+  }
+
+  .specificationCard strong {
+    font-size: 13px;
+  }
+
+  .featuresGrid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .featureCard {
+    padding: 17px;
+  }
+}

@@ -1,89 +1,77 @@
-import { useState } from "react";
+
+import { useState } from "react"
+import "./styles/FAQ.css"
 
 const FAQ = () => {
-    const [q1,setQ1] = useState("")
-    const [q2,setQ2] = useState("")
-    const [q3,setQ3] = useState("")
-    const [q4,setQ4] = useState("")
+  const [activeQuestion, setActiveQuestion] = useState(null)
 
-    const showQ1Ans = () => {
-      if (!q1) {
-        setQ1("Yes, we are.")
-        setQ4("")
-        setQ3("")
-        setQ2("")
-      } else {
-        setQ1("")
-      }
+  const questions = [
+    {
+      question: "How does Remy Autos work?",
+      answer:
+        "We help buyers find vehicles by connecting them with dealerships, independent sellers and trusted contacts. We also assist with communication and the buying process."
+    },
+    {
+      question: "Can I come with my mechanic?",
+      answer:
+        "Absolutely. We encourage buyers to bring a trusted mechanic to inspect a vehicle before making a purchase."
+    },
+    {
+      question: "Can I arrange a vehicle inspection?",
+      answer:
+        "Yes. Contact us to discuss inspection arrangements with the vehicle's seller before proceeding."
+    },
+    {
+      question: "Do your vehicles come with a warranty?",
+      answer:
+        "Warranty availability depends on the seller and the specific vehicle. Please confirm the warranty terms before making a purchase."
+    },
+    {
+      question: "Are all the vehicles owned by Remy Autos?",
+      answer:
+        "No. We source listings from dealerships, independent sellers and other vehicle contacts. We help connect buyers with the actual sellers."
+    },
+    {
+      question: "How do I enquire about a vehicle?",
+      answer:
+        "You can contact us through WhatsApp, phone or email. Let us know which vehicle interests you and we'll guide you through the next steps."
     }
+  ]
 
-    const showQ2Ans = () => {
-       if (!q2) {
-        setQ2("Yes, you can.")
-        setQ1("")
-        setQ3("")
-        setQ4("")
-      } else {
-        setQ2("")
-      } 
-    }
+  const toggleQuestion = (index) => {
+    setActiveQuestion(activeQuestion === index ? null : index)
+  }
 
-    const showQ3Ans = () => {
-      if (!q3) {
-        setQ3("Yes, we do provide warranty.")
-        setQ1("")
-        setQ4("")
-        setQ2("")
-      } else {
-        setQ3("")
-      }
-    }
+  return (
+    <section className="faqSection">
+      <div className="faqHeading">
+        <p className="faqEyebrow">GOT QUESTIONS?</p>
+        <h2>Frequently Asked Questions</h2>
+        <p>Some things you might want to know before getting started.</p>
+      </div>
 
-    const showQ4Ans = () => {
-      if (!q4) {
-        setQ4("Yes you can,we insist")
-        setQ1("")
-        setQ3("")
-        setQ2("")
-      } else {
-        setQ4("")
-      }
-    }
+      <div className="faqList">
+        {questions.map((item, index) => (
+          <div className="faqItem" key={index}>
+            <button
+              className="faqQuestion"
+              onClick={() => toggleQuestion(index)}
+              aria-expanded={activeQuestion === index}
+            >
+              <span>{item.question}</span>
+              <span className="faqIcon">
+                {activeQuestion === index ? "−" : "+"}
+              </span>
+            </button>
 
-
-    return (
-        <section>
-            <h1>FAQ ?</h1>
-            <div>
-                <div className="questions">
-                    <h3>Are you Certified?</h3>
-                    <button onClick={showQ1Ans}>{q1 ? "-" : "+"}</button>
-                </div>
-                <p>{q1}</p>
-            </div>
-            <div>
-                <div className="questions">
-                    <h3>Can i come with my mechanic?</h3>
-                    <button onClick={showQ2Ans}>{q2 ? "-" : "+"}</button>
-                </div>
-                <p>{q2}</p>
-            </div>
-            <div>
-                <div className="questions">
-                    <h3>Do you have a warranty</h3>
-                    <button onClick={showQ3Ans}>{q3 ? "-" : "+"}</button>
-                </div>
-                <p>{q3}</p>
-            </div>
-            <div>
-                <div className="questions">
-                    <h3>Can i come for inspection?</h3>
-                    <button onClick={showQ4Ans}>{q4 ? "-" : "+"}</button>
-                </div>
-                <p>{q4}</p>
-            </div>
-        </section>
-    )
+            {activeQuestion === index && (
+              <p className="faqAnswer">{item.answer}</p>
+            )}
+          </div>
+        ))}
+      </div>
+    </section>
+  )
 }
 
-export default FAQ;
+export default FAQ

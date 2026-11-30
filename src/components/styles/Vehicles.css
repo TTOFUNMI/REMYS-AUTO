@@ -1,0 +1,53 @@
+
+.vehiclesSection {
+  padding: 70px 40px;
+  scroll-margin-top: 120px;
+}
+
+.vehiclesHeading {
+  margin-bottom: 35px;
+}
+
+.sectionEyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--text-color);
+  opacity: 0.55;
+  margin-bottom: 12px;
+}
+
+.featuredCars {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 700;
+  letter-spacing: -1px;
+  margin: 0 0 12px;
+  color: var(--text-color);
+}
+
+.sectionSubtitle {
+  font-size: 15px;
+  color: var(--text-color);
+  opacity: 0.65;
+  margin: 0;
+  max-width: 500px;
+  line-height: 1.7;
+}
+
+.vehicleAlign {
+  gap: 24px;
+}
+
+@media (max-width: 700px) {
+  .vehiclesSection {
+    padding: 45px 18px;
+  }
+
+  .vehiclesHeading {
+    margin-bottom: 25px;
+  }
+
+  .vehicleAlign {
+    gap: 18px;
+  }
+}

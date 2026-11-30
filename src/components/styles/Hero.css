@@ -1,0 +1,121 @@
+
+.hero {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 55px;
+  padding: 75px 55px;
+  min-height: 520px;
+}
+
+.heroContent {
+  max-width: 540px;
+}
+
+.heroEyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  opacity: 0.6;
+  margin-bottom: 22px;
+}
+
+.heroContent h1 {
+  font-size: clamp(42px, 5vw, 68px);
+  line-height: 1.08;
+  letter-spacing: -2px;
+  margin: 0;
+  color: var(--text-color);
+}
+
+.heroContent h1 span {
+  display: block;
+  opacity: 0.55;
+}
+
+.heroDescription {
+  font-size: 16px;
+  line-height: 1.8;
+  opacity: 0.7;
+  max-width: 420px;
+  margin: 24px 0 30px;
+}
+
+.heroActions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.heroActions a {
+  padding: 13px 22px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.heroPrimary {
+  background: var(--button-bg);
+  color: var(--button-text);
+  border: 1px solid var(--button-bg);
+}
+
+.heroSecondary {
+  color: var(--text-color);
+  border: 1px solid var(--card-border);
+}
+
+.heroActions a:hover {
+  transform: translateY(-3px);
+}
+
+.heroVisual {
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid var(--card-border);
+}
+
+.heroImage {
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.heroVisual:hover .heroImage {
+  transform: scale(1.04);
+}
+
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding: 55px 25px;
+  }
+
+  .heroContent {
+    max-width: 100%;
+  }
+
+  .heroImage {
+    height: 300px;
+  }
+}
+
+@media (max-width: 500px) {
+  .hero {
+    padding: 40px 18px;
+  }
+
+  .heroContent h1 {
+    font-size: 43px;
+  }
+
+  .heroImage {
+    height: 230px;
+  }
+}

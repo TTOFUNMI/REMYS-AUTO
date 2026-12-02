@@ -1,4 +1,9 @@
-
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: var(--page-bg);
+}
 :root {
   --page-bg: #0B0B0B;
   --text-color: #FFFFFF;
@@ -7,6 +12,7 @@
   --button-bg: #FFFFFF;
   --button-text: #0B0B0B;
   color-scheme: dark;
+  --accent-color: #168BFF;
 }
 
 [data-theme="light"] {
@@ -17,6 +23,15 @@
   --button-bg: #0B0B0B;
   --button-text: #FFFFFF;
   color-scheme: light;
+  --accent-color: #168BFF;
+}
+
+html {
+  background: var(--page-bg);
+}
+
+body {
+  background: var(--page-bg);
 }
 
 * {
@@ -31,7 +46,7 @@ body {
 }
 
 .content {
-  padding: 5px;
+  padding: 5px 5px 0;
 }
 
 .vehicleAlign {

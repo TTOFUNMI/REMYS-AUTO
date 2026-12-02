@@ -1314,7 +1314,7 @@
   color: var(--text-color);
 }
 
-.favouriteButton.active {
+.favouriteButton:active {
   background-color: var(--accent-color);
   color: var(--accent-color);
   border-color: var(--accent-color);
@@ -1324,4 +1324,7 @@
   border: 1px solid var(--accent-color);
 }
 
-.favorite
+.favouriteButton.active {
+  color: var(--accent-color);
+  border-color: var(--accent-color);
+}

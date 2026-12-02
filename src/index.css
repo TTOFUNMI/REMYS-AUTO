@@ -16,9 +16,9 @@ body,
 }
 
 [data-theme="light"] {
-  --page-bg: #F5F5F5;
+  --page-bg: #efebeb;
   --text-color: #151515;
-  --card-bg: #FFFFFF;
+  --card-bg: #faf6f6;
   --card-border: #E5E5E5;
   --button-bg: #0B0B0B;
   --button-text: #FFFFFF;

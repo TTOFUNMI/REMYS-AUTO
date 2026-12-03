@@ -1,4 +1,3 @@
-
 import { Routes, Route } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -10,13 +9,14 @@ import ContactForm from './components/Contactform'
 import Newsletter from './components/Newsletter'
 import Footer from './components/Footer'
 import VehicleDetails from './components/VehicleDetails'
+import Favourites from './pages/Favourites'
 
 function Home() {
   return (
     <>
       <Hero />
       <div className="content">
-        <Vehicles />
+        <Vehicles featuredOnly/>
         <WhyChooseRemyAutos />
         <Contacts />
         <FAQ />
@@ -35,7 +35,9 @@ function App() {
 
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/vehicles" element={<Vehicles />} />
         <Route path="/vehicle/:id" element={<VehicleDetails />} />
+        <Route path="/favourites" element={<Favourites />} />
       </Routes>
     </div>
   )

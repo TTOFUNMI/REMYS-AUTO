@@ -766,6 +766,7 @@
   border: 1px solid var(--card-border);
   border-radius: 14px;
   background: var(--card-bg);
+  overflow: hidden;
 }
 
 .priceChartSection > p:first-child {
@@ -1000,32 +1001,42 @@
 }
 
 .lineChartLabels {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
+  position: relative;
+  width: 100%;
+  height: 55px;
   margin-top: 15px;
-  overflow-x: auto;
 }
 
-.lineChartLabels span {
-  flex: 0 0 auto;
-  max-width: 90px;
-  font-size: 10px;
-  opacity: 0.6;
+
+
+.chartLabel {
+  position: absolute;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
   white-space: nowrap;
 }
 
-@media (max-width: 600px) {
-  .lineChartGraph {
-    height: 190px;
-  }
-
-  .lineChartLabels span {
-    max-width: 75px;
-    font-size: 9px;
-  }
+.chartLabel strong {
+  font-size: 10px;
+  color: var(--accent-color);
 }
 
+.chartGraphColumn {
+  width: 100%;
+  min-width: 0;
+}
+
+.chartLabel span {
+  width: 80px;
+  font-size: 10px;
+  opacity: 0.6;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
 
 .chartSelectedInfo {
   display: flex;
@@ -1047,6 +1058,17 @@
   display: grid;
   grid-template-columns: 75px minmax(0, 1fr);
   gap: 10px;
+  min-width: 500px;
+}
+
+.chartScroll {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chartScroll::-webkit-scrollbar {
+  display: none;
 }
 
 .chartYAxis {

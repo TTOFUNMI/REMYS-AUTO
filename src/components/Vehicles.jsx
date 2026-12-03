@@ -1,25 +1,129 @@
+import VehiclesArray from "../../Data/vehicles";
+import VehicleCard from "./VehicleCard";
+import "./styles/VehicleCard.css";
+import "./styles/Vehicles.css";
+import { useState } from "react";
+import { Link } from "react-router-dom";
 
-import VehiclesArray from "../../Data/vehicles"
-import VehicleCard from "./VehicleCard"
-import "./styles/VehicleCard.css"
-import "./styles/Vehicles.css"
+const Vehicles = ({ featuredOnly = false }) => {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [minPrice, setMinPrice] = useState("");
+  const [maxPrice, setMaxPrice] = useState("");
+  const [selectedYear, setSelectedYear] = useState("");
+  const [slectedCondition, setSelectedCondition] = useState("");
+  const [selectBodyType, setSelectBodyType] = useState("");
 
-const Vehicles = () => {
+  const filteredVehicles = VehiclesArray.filter((vehicle) => {
+    const make = vehicle.Carname.toLowerCase();
+    const term = searchTerm.toLowerCase();
+    const year = Number(vehicle.Year.toString());
+    const condition = vehicle.condition.toLowerCase();
+    const vehiclePrice = Number(vehicle.Price.replace(/₦|,/g, ""));
+    const bodyType = vehicle.bodyType.toLowerCase();
+    return make.includes(term) && (minPrice === "" || vehiclePrice >= Number(minPrice)) && (maxPrice === "" || vehiclePrice <= Number(maxPrice)) && (selectedYear === "" || year === Number(selectedYear)) && (slectedCondition === "" || condition === slectedCondition) && (selectBodyType === "" || bodyType === selectBodyType);
+  });
+
+  const displayedVehicles = featuredOnly
+    ? VehiclesArray.slice(0, 6)
+    : filteredVehicles;
+
   return (
     <section className="vehiclesSection" id="vehicles">
-      <div className="vehiclesHeading">
+      {featuredOnly && (<div className="vehiclesHeading">
         <p className="sectionEyebrow">THE REMY AUTOS COLLECTION</p>
         <h2 className="featuredCars">Featured Vehicles</h2>
         <p className="sectionSubtitle">
           Discover carefully selected vehicles for your next journey.
         </p>
       </div>
-
+      )}
+      {!featuredOnly && (
+        <div>
+          <div className="vehiclesHeading">
+            <p className="sectionEyebrow">THE REMY AUTOS COLLECTION</p>
+            <h2 className="featuredCars">Vehicle Collections</h2>
+            <p className="sectionSubtitle">
+              Discover carefully selected vehicles for your next journey.
+            </p>
+          </div>
+          <div className="vehicleSearch">
+            <input
+              className="vehicleSearchInput"
+              type="text"
+              placeholder="Search by make or model..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
+            <input
+              className="vehicleSearchInput"
+              type="number"
+              placeholder="Min price (₦)"
+              value={minPrice}
+              onChange={(e) => setMinPrice(e.target.value)}
+            />
+            <input
+              className="vehicleSearchInput"
+              type="number"
+              placeholder="Max price (₦)"
+              value={maxPrice}
+              onChange={(e) => setMaxPrice(e.target.value)}
+            />
+            <select
+              className="vehicleSearchInput"
+              value={selectedYear}
+              onChange={(e) => setSelectedYear(e.target.value)}
+            >
+              <option value="">All Years</option>
+              <option value="2014">2014</option>
+              <option value="2016">2016</option>
+              <option value="2021">2021</option>
+              <option value="2022">2022</option>
+              <option value="2023">2023</option>
+              <option value="2024">2024</option>
+              <option value="2025">2025</option>
+            </select>
+            <select
+              className="vehicleSearchInput"
+              value={slectedCondition}
+              onChange={(e) => setSelectedCondition(e.target.value)}
+            >
+              <option value="">All Conditions</option>
+              <option value="brand new">Brand New</option>
+              <option value="nigerian used">Nigerian Used</option>
+              <option value="foreign used">Foreign Used</option>
+            </select>
+            <select
+              className="vehicleSearchInput"
+              value={selectBodyType}
+              onChange={(e) => setSelectBodyType(e.target.value)}
+            >
+              <option value="">All Body Types</option>
+              <option value="sedan">Sedan</option>
+              <option value="suv">SUV</option>
+            </select>
+            <button className="clearSearchButton" onClick={() => { setSearchTerm(""); setMinPrice(""); setMaxPrice(""); setSelectedYear(""); setSelectedCondition(""); setSelectBodyType("") }}>Clear</button>
+          </div>
+        </div>
+      )}
+      <p>
+        {displayedVehicles.length > 0
+          ? featuredOnly
+            ? `${displayedVehicles.length} Featured Vehicles`
+            : `${displayedVehicles.length} vehicles found`
+          : "No vehicles found"}
+      </p>
       <div className="vehicleAlign">
-        {VehiclesArray.map((vehicle, index) => (
+        {displayedVehicles.map((vehicle, index) => (
           <VehicleCard key={index} vehicle={vehicle} />
         ))}
       </div>
+      {featuredOnly && (
+        <div className="viewAllVehicles">
+          <Link to="/vehicles">
+            View All Vehicles →
+          </Link>
+        </div>
+      )}
     </section>
   )
 }

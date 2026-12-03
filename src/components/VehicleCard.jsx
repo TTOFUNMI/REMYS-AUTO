@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom"
 
-const VehicleCard = ({ vehicle }) => {
+const VehicleCard = ({ vehicle, onRemove }) => {
     const [detailsViewed, setDetailsViewed] = useState(false)
     const [reserve, setReserved] = useState(false)
 
@@ -32,6 +32,10 @@ const VehicleCard = ({ vehicle }) => {
                 View Details
             </Link>
 
+            {onRemove && (
+                <button className="removeButton" onClick={() => onRemove(vehicle.id)}>Remove from Favourites</button>
+            )}
+            
             <ul> {detailsViewed ? vehicle.features.map((feature, index) => {
                 return (
                     <li key={index}>{feature}</li>

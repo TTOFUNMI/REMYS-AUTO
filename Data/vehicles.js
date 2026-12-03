@@ -1,4 +1,3 @@
-
 const VehiclesArray = [
     {
         id: "bmw-x6-2021",
@@ -8,7 +7,7 @@ const VehiclesArray = [
         Year: "2021",
         Price: "₦145,000,000",
 
-        condition: "",
+        condition: "Brand New",
         mileage: null,
         transmission: "",
         fuelType: "",
@@ -39,12 +38,12 @@ const VehiclesArray = [
         Year: "2024",
         Price: "₦42,000,000",
 
-        condition: "",
+        condition: "Brand New",
         mileage: null,
         transmission: "",
         fuelType: "",
         engine: "",
-        bodyType: "",
+        bodyType: "sedan",
         exteriorColor: "",
         interiorColor: "",
         drivetrain: "",
@@ -71,7 +70,7 @@ const VehiclesArray = [
         Year: "2016",
         Price: "₦38,000,000",
 
-        condition: "",
+        condition: "Nigerian Used",
         mileage: null,
         transmission: "",
         fuelType: "",
@@ -103,7 +102,7 @@ const VehiclesArray = [
         Year: "2023",
         Price: "₦250,000,000",
 
-        condition: "",
+        condition: "Foreign Used",
         mileage: null,
         transmission: "",
         fuelType: "",
@@ -135,7 +134,7 @@ const VehiclesArray = [
         Year: "2025",
         Price: "₦420,000,000",
 
-        condition: "",
+        condition: "Foreign Used",
         mileage: null,
         transmission: "",
         fuelType: "",
@@ -166,7 +165,7 @@ const VehiclesArray = [
         Year: "2025",
         Price: "₦180,000,000",
 
-        condition: "",
+        condition: "Brand New",
         mileage: null,
         transmission: "",
         fuelType: "",
@@ -198,7 +197,7 @@ const VehiclesArray = [
         Year: "2022",
         Price: "₦450,000,000",
 
-        condition: "",
+        condition: "Foreign Used",
         mileage: null,
         transmission: "",
         fuelType: "",
@@ -230,7 +229,7 @@ const VehiclesArray = [
         Year: "2016",
         Price: "₦45,000,000",
 
-        condition: "",
+        condition: "Nigerian Used",
         mileage: null,
         transmission: "",
         fuelType: "",
@@ -262,7 +261,7 @@ const VehiclesArray = [
         Year: "2021",
         Price: "₦55,000,000",
 
-        condition: "",
+        condition: "Foreign Used",
         mileage: null,
         transmission: "",
         fuelType: "",
@@ -294,7 +293,7 @@ const VehiclesArray = [
         Year: "2024",
         Price: "₦48,000,000",
 
-        condition: "",
+        condition: "Brand New",
         mileage: null,
         transmission: "",
         fuelType: "",
@@ -326,7 +325,7 @@ const VehiclesArray = [
         Year: "2014",
         Price: "₦28,000,000",
 
-        condition: "",
+        condition: "Nigerian Used",
         mileage: null,
         transmission: "",
         fuelType: "",

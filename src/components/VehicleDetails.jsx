@@ -19,6 +19,7 @@ const VehicleDetails = () => {
   const [selectedChartVehicle, setSelectedChartVehicle] = useState(null)
   const [recentlyViewed, setRecentlyViewed] = useState([])
   const [isFavourite, setIsFavourite] = useState(false)
+  const [favouritesLoaded, setFavouritesLoaded] = useState(false)
 
   useEffect(() => {
     const savedVehicles = JSON.parse(localStorage.getItem("recentlyViewed")) || []
@@ -129,11 +130,36 @@ const VehicleDetails = () => {
 
   const handleFavourite = () => {
     if (!isFavourite) {
-       setIsFavourite(true)
+      setIsFavourite(true)
     } else {
       setIsFavourite(false)
     }
   }
+
+  useEffect(() => {
+    const favouriteVehicle = JSON.parse(localStorage.getItem("favourites")) || []
+
+    const favouritedVehicle = favouriteVehicle.some((item) => item.id === vehicle.id);
+
+    setIsFavourite(favouritedVehicle)
+    setFavouritesLoaded(true)
+  }, [vehicle.id])
+
+  useEffect(() => {
+    if (favouritesLoaded) {
+      const favouriteVehicle = JSON.parse(localStorage.getItem("favourites")) || [] 
+
+      if (isFavourite) { 
+      const newFavouritedVehicle = favouriteVehicle.filter((item) => item.id !== vehicle.id)
+        newFavouritedVehicle.push(vehicle)
+        localStorage.setItem("favourites", JSON.stringify(newFavouritedVehicle))
+      } else {
+        const updatedFavourites = favouriteVehicle.filter((item) => item.id !== vehicle.id)
+        localStorage.setItem("favourites", JSON.stringify(updatedFavourites))
+      }
+    }
+
+  }, [isFavourite, vehicle.id, favouritesLoaded])
 
   return (
     <main className="vehicleDetailsPage">
@@ -180,7 +206,7 @@ const VehicleDetails = () => {
           <p className="summaryEyebrow">REMY AUTOS / VEHICLE DETAILS</p>
 
           <h1>{vehicle.Carname}</h1>
-           <button className="favouriteButton" onClick={() => handleFavourite()}>{!isFavourite ? "♡" : "♥"}</button>
+          <button className={`favouriteButton ${isFavourite ? "active" : ""}`} onClick={() => handleFavourite()}>{!isFavourite ? "♡" : "♥"}</button>
           <p className="summaryYear">{vehicle.Year} MODEL</p>
 
           <div className="summaryPrice">
@@ -347,7 +373,8 @@ const VehicleDetails = () => {
                   </>
                 )}
               </div>
-
+              
+              <div className="chartScroll">
               <div className="chartPlot">
 
                 <div className="chartYAxis">
@@ -357,6 +384,7 @@ const VehicleDetails = () => {
                   <span>{formatPrice(highestPrice * 0.25)}</span>
                   <span>₦0</span>
                 </div>
+                <div className="chartGraphColumn">
 
                 <div className="chartGraphArea">
 
@@ -422,14 +450,20 @@ const VehicleDetails = () => {
                   ))}
 
                 </div>
-              </div>
 
-              <div className="lineChartLabels">
+               <div className="lineChartLabels">
                 {chartPoints.map((point) => (
-                  <span key={point.id}>{point.Carname}</span>
+                  <div key={point.id} className="chartLabel"  style={{
+                        left: `${(point.x / 600) * 100}%`,
+                      }}>
+                  <strong>{formatPrice(point.numericPrice)}</strong>
+                  <span>{point.Carname}</span>
+                  </div>
                 ))}
               </div>
-
+              </div>
+              </div>
+             </div>
             </div>
 
           ) : (
@@ -480,7 +514,7 @@ const VehicleDetails = () => {
         </div>
       </section>)}
 
-   {recentlyViewed.filter((item) => item.id !== vehicle.id).length > 0 &&   <section className="recentlyViewedSection">
+      {recentlyViewed.filter((item) => item.id !== vehicle.id).length > 0 && <section className="recentlyViewedSection">
         <p>YOUR BROWSING HISTORY</p>
         <h2>Recently Viewed</h2>
         <div className="recentlyViewedGrid">

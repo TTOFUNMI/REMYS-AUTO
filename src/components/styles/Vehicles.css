@@ -5,6 +5,9 @@
 
 .vehiclesHeading {
   margin-bottom: 35px;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .sectionEyebrow {
@@ -34,6 +37,8 @@
 }
 
 .vehicleAlign {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
 
@@ -47,7 +52,7 @@
   }
 
   .vehicleAlign {
-    gap: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -68,6 +73,9 @@
   color: var(--text-color);
   font-size: 13px;
   cursor: pointer;
+  min-width: 90px;
+  padding: 15px 20px;
+  flex-shrink: 0;
   transition: all 0.3s ease;
 }
 
@@ -92,10 +100,9 @@
   }
 }
 
-
 .vehicleSearch {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr auto;
+  grid-template-columns: minmax(200px, 2fr) repeat(3, minmax(130px, 1fr)) auto;
   align-items: center;
   gap: 12px;
   max-width: 1100px;
@@ -108,7 +115,7 @@
   min-width: 0;
   padding: 15px 16px;
   border: 1px solid var(--card-border);
-  border-radius: 8px;
+  border-radius: 17px;
   background: var(--card-bg);
   color: var(--text-color);
   font-size: 13px;
@@ -138,7 +145,7 @@
 .clearSearchButton {
   padding: 15px 20px;
   border: 1px solid var(--card-border);
-  border-radius: 8px;
+  border-radius: 12px;
   background: transparent;
   color: var(--text-color);
   font-size: 13px;
@@ -160,6 +167,7 @@
   .vehicleSearchInput:first-child {
     grid-column: 1 / -1;
   }
+
 }
 
 @media (max-width: 500px) {
@@ -202,4 +210,70 @@
   color: #fff;
   border-color: #168BFF;
   transform: translateY(-3px);
+}
+
+.inventorySection {
+  padding: 90px 5% 100px;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.inventorySection .vehiclesHeading {
+  margin-bottom: 45px;
+}
+
+.sortControl {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  width: 100%;
+  min-width: 0;
+}
+
+.sortSelect {
+  width: 150px;
+  min-width: 125px;
+  padding: 15px 12px;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  background: var(--card-bg);
+  color: var(--text-color);
+  font-size: 13px;
+}
+
+@media (min-width: 851px) {
+ .sortControl {
+  grid-column: 2 / 5;
+  min-width: 0;
+  width: 50%;
+}
+
+.sortSelect {
+  flex: 1;
+  min-width: 0;
+}
+
+.clearSearchButton {
+  grid-column: 5;
+  min-width: 90px;
+}
+}
+
+@media (max-width: 850px) {
+  .sortControl {
+    grid-column: 1 / -1;
+    width: 60%;
+  }
+
+  .sortSelect {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .clearSearchButton {
+    grid-column: 1 / -1;
+    width: 60%;
+  }
 }

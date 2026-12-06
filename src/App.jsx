@@ -22,7 +22,6 @@ function Home() {
         <FAQ />
         <ContactForm />
         <Newsletter />
-        <Footer />
       </div>
     </>
   )
@@ -32,13 +31,13 @@ function App() {
   return (
     <div className="thePage">
       <Navbar />
-
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/vehicles" element={<Vehicles />} />
         <Route path="/vehicle/:id" element={<VehicleDetails />} />
         <Route path="/favourites" element={<Favourites />} />
       </Routes>
+      <Footer />
     </div>
   )
 }

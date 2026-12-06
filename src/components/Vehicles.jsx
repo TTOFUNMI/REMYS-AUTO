@@ -12,6 +12,7 @@ const Vehicles = ({ featuredOnly = false }) => {
   const [selectedYear, setSelectedYear] = useState("");
   const [slectedCondition, setSelectedCondition] = useState("");
   const [selectBodyType, setSelectBodyType] = useState("");
+  const [sortOption, setSortOption] = useState("newest");
 
   const filteredVehicles = VehiclesArray.filter((vehicle) => {
     const make = vehicle.Carname.toLowerCase();
@@ -23,12 +24,27 @@ const Vehicles = ({ featuredOnly = false }) => {
     return make.includes(term) && (minPrice === "" || vehiclePrice >= Number(minPrice)) && (maxPrice === "" || vehiclePrice <= Number(maxPrice)) && (selectedYear === "" || year === Number(selectedYear)) && (slectedCondition === "" || condition === slectedCondition) && (selectBodyType === "" || bodyType === selectBodyType);
   });
 
+  const sortedVehicles = [...filteredVehicles].sort((a, b) => {
+    if (sortOption === "newest") {
+      return b.Year - a.Year;
+    } else if (sortOption === "oldest") {
+      return a.Year - b.Year;
+    } else if (sortOption === "highest") {
+      return Number(b.Price.replace(/₦|,/g, "")) - Number(a.Price.replace(/₦|,/g, ""));;
+    } else if (sortOption === "lowest") {
+      return Number(a.Price.replace(/₦|,/g, "")) - Number(b.Price.replace(/₦|,/g, ""));;
+    }
+  });
+
   const displayedVehicles = featuredOnly
     ? VehiclesArray.slice(0, 6)
-    : filteredVehicles;
+    : sortedVehicles;
 
   return (
-    <section className="vehiclesSection" id="vehicles">
+    <section
+      className={`vehiclesSection ${featuredOnly ? "featuredSection" : "inventorySection"}`}
+      id="vehicles"
+    >
       {featuredOnly && (<div className="vehiclesHeading">
         <p className="sectionEyebrow">THE REMY AUTOS COLLECTION</p>
         <h2 className="featuredCars">Featured Vehicles</h2>
@@ -101,7 +117,20 @@ const Vehicles = ({ featuredOnly = false }) => {
               <option value="sedan">Sedan</option>
               <option value="suv">SUV</option>
             </select>
-            <button className="clearSearchButton" onClick={() => { setSearchTerm(""); setMinPrice(""); setMaxPrice(""); setSelectedYear(""); setSelectedCondition(""); setSelectBodyType("") }}>Clear</button>
+            <div className="sortControl">
+              <label>Sort By</label>
+              <select
+                className="sortSelect"
+                value={sortOption}
+                onChange={(e) => setSortOption(e.target.value)}
+              >
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="highest">Highest Price</option>
+                <option value="lowest">Lowest Price</option>
+              </select>
+            </div>
+            <button className="clearSearchButton" onClick={() => { setSearchTerm(""); setMinPrice(""); setMaxPrice(""); setSelectedYear(""); setSelectedCondition(""); setSelectBodyType(""); setSortOption("newest"); }}>Clear</button>
           </div>
         </div>
       )}

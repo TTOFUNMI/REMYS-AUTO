@@ -71,7 +71,7 @@
 }
 
 .heroSecondary {
-  color: var(--text-color);
+  color: rgb(138, 136, 136);
   border: 1px solid var(--card-border);
 }
 

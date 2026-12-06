@@ -24,7 +24,7 @@ const CollectionVehicleCard = ({ vehicle, onRemove }) => {
                     <p>{vehicle.Price}</p>
 
                     <Link to={`/vehicle/${vehicle.id}`}>
-                        Explore <span>↗</span>
+                        Explore <span>➜</span>
                     </Link>
                 </div>
                 {onRemove && (

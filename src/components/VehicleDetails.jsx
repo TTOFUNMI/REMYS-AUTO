@@ -511,9 +511,11 @@ const VehicleDetails = () => {
         <p>YOUR BROWSING HISTORY</p>
         <h2>Recently Viewed</h2>
         <div className="recentlyViewedGrid">
-          {similarVehicles.map((item) => (
-            <CollectionVehicleCard key={item.id} vehicle={item} />
-          ))}
+          {recentlyViewed
+            .filter((item) => item.id !== vehicle.id)
+            .map((item) => (
+              <CollectionVehicleCard key={item.id} vehicle={item} />
+            ))}
         </div>
       </section>}
     </main>

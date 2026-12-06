@@ -42,6 +42,18 @@
   gap: 24px;
 }
 
+@media (max-width: 900px) {
+  .vehicleAlign {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 500px) {
+  .vehicleAlign {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 700px) {
   .vehiclesSection {
     padding: 45px 18px;
@@ -52,8 +64,8 @@
   }
 
   .vehicleAlign {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  grid-template-columns: 1fr;
+}
 }
 
 .vehicleSearchInput:focus {

@@ -26,8 +26,8 @@ const VehicleCard = ({ vehicle, onRemove }) => {
         <div className="vehicleCard">
             <img className="vehicleImage" src={vehicle.Image} />
             <h3>{vehicle.Carname}</h3>
-            <p>{vehicle.Year}</p>
-            <p>{vehicle.Price}</p>
+            <p className="vehicleYear">{vehicle.Year}</p>
+            <p className="vehiclePrice">{vehicle.Price}</p>
             <Link to={`/vehicle/${vehicle.id}`} className="detailsButton">
                 View Details
             </Link>
@@ -42,11 +42,6 @@ const VehicleCard = ({ vehicle, onRemove }) => {
                 )
             }) : ""}
             </ul>
-            <div>
-                <button className="purchaseButton" onClick={handlePurchase}>{!reserve ? "Reserve vehicle" : "Proceed to next step"}</button>
-
-                <p>{reserve ? "Scroll down and fill Contactform" : ""}</p>
-            </div>
         </div>
     );
 };

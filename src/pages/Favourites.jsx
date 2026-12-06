@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import {Link} from "react-router-dom";
-import VehicleCard from "../components/VehicleCard";
+import CollectionVehicleCard from "../components/CollectionVehicleCard";
 import "../components/styles/Favourites.css";
 
 const Favourites = () => {
@@ -28,7 +28,11 @@ const Favourites = () => {
         ) : (
             <div className="favouritesList">
                 {favourites.map((vehicle) => (
-                    <VehicleCard key={vehicle.id} vehicle={vehicle} onRemove={removeFromFavourites} />
+                    <CollectionVehicleCard
+    key={vehicle.id}
+    vehicle={vehicle}
+    onRemove={removeFromFavourites}
+/>
                 ))}
             </div>  
         )}

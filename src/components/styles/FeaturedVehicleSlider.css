@@ -1,0 +1,155 @@
+.featuredSlider {
+  width: 100%;
+  position: relative;
+  margin-bottom: 70px;
+}
+
+.featuredSlide {
+  width: 100%;
+  min-height: 620px;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  border-radius: 18px;
+  transition: background-image 0.4s ease;
+}
+
+.featuredSlide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.9),
+    rgba(0, 0, 0, 0.35),
+    rgba(0, 0, 0, 0.05)
+  );
+}
+
+.featuredSlideOverlay {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+padding: 50px;
+color: white;
+}
+
+.sliderArrow {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.35);
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.prevArrow {
+  left: 25px;
+}
+
+.nextArrow {
+  right: 25px;
+}
+
+.sliderArrow:hover {
+  background: #168BFF;
+  border-color: #168BFF;
+}
+
+.featuredSlideOverlay h2 {
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  font-weight: 700;
+  margin: 10px 0;
+  letter-spacing: -2px;
+}
+
+.featuredSlideOverlay h3 {
+  font-size: 1.4rem;
+  font-weight: 500;
+  margin-bottom: 25px;
+  color: #e5e5e5;
+}
+
+.featuredSlideButton {
+  display: inline-block;
+  padding: 14px 28px;
+  background: #168BFF;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.featuredSlideButton:hover {
+  background: white;
+  color: #111;
+}
+
+.sliderIndicators {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.sliderIndicators button {
+  width: 9px;
+  height: 9px;
+  border: none;
+  border-radius: 50%;
+  background: #999;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.sliderIndicators button.activeIndicator {
+  width: 28px;
+  border-radius: 10px;
+  background: #168BFF;
+}
+
+@media (max-width: 700px) {
+  .featuredSlide {
+    min-height: 500px;
+    border-radius: 12px;
+  }
+
+  .featuredSlideOverlay {
+    padding: 25px;
+  }
+
+  .featuredSlideOverlay h2 {
+    font-size: 2.5rem;
+    letter-spacing: -1px;
+  }
+
+  .featuredSlideOverlay h3 {
+    font-size: 1.1rem;
+  }
+
+  .sliderArrow {
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+  }
+
+  .prevArrow {
+    left: 10px;
+  }
+
+  .nextArrow {
+    right: 10px;
+  }
+}

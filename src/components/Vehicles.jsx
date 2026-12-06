@@ -4,6 +4,9 @@ import "./styles/VehicleCard.css";
 import "./styles/Vehicles.css";
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import FeaturedVehicleCard from "./FeaturedVehicleCard";
+import FeaturedVehicleSlider from "./FeaturedVehicleSlider";
+import CollectionVehicleCard from "./CollectionVehicleCard";
 
 const Vehicles = ({ featuredOnly = false }) => {
   const [searchTerm, setSearchTerm] = useState("");
@@ -45,6 +48,7 @@ const Vehicles = ({ featuredOnly = false }) => {
       className={`vehiclesSection ${featuredOnly ? "featuredSection" : "inventorySection"}`}
       id="vehicles"
     >
+      {!featuredOnly && <FeaturedVehicleSlider />}
       {featuredOnly && (<div className="vehiclesHeading">
         <p className="sectionEyebrow">THE REMY AUTOS COLLECTION</p>
         <h2 className="featuredCars">Featured Vehicles</h2>
@@ -141,10 +145,14 @@ const Vehicles = ({ featuredOnly = false }) => {
             : `${displayedVehicles.length} vehicles found`
           : "No vehicles found"}
       </p>
-      <div className="vehicleAlign">
-        {displayedVehicles.map((vehicle, index) => (
-          <VehicleCard key={index} vehicle={vehicle} />
-        ))}
+      <div className={`vehicleAlign ${featuredOnly ? "featuredVehicleAlign" : ""}`}>
+        {displayedVehicles.map((vehicle) =>
+          featuredOnly ? (
+            <FeaturedVehicleCard key={vehicle.id} vehicle={vehicle} />
+          ) : (
+            <CollectionVehicleCard key={vehicle.id} vehicle={vehicle} />
+          )
+        )}
       </div>
       {featuredOnly && (
         <div className="viewAllVehicles">

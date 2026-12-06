@@ -2,6 +2,7 @@ import { useState, useEffect } from "react"
 import { useParams, Link } from "react-router-dom"
 import VehiclesArray from "/Data/vehicles"
 import "./styles/VehicleDetails.css"
+import CollectionVehicleCard from "./CollectionVehicleCard";
 
 const VehicleDetails = () => {
   const { id } = useParams()
@@ -147,10 +148,10 @@ const VehicleDetails = () => {
 
   useEffect(() => {
     if (favouritesLoaded) {
-      const favouriteVehicle = JSON.parse(localStorage.getItem("favourites")) || [] 
+      const favouriteVehicle = JSON.parse(localStorage.getItem("favourites")) || []
 
-      if (isFavourite) { 
-      const newFavouritedVehicle = favouriteVehicle.filter((item) => item.id !== vehicle.id)
+      if (isFavourite) {
+        const newFavouritedVehicle = favouriteVehicle.filter((item) => item.id !== vehicle.id)
         newFavouritedVehicle.push(vehicle)
         localStorage.setItem("favourites", JSON.stringify(newFavouritedVehicle))
       } else {
@@ -373,97 +374,97 @@ const VehicleDetails = () => {
                   </>
                 )}
               </div>
-              
+
               <div className="chartScroll">
-              <div className="chartPlot">
+                <div className="chartPlot">
 
-                <div className="chartYAxis">
-                  <span>{formatPrice(highestPrice)}</span>
-                  <span>{formatPrice(highestPrice * 0.75)}</span>
-                  <span>{formatPrice(highestPrice * 0.5)}</span>
-                  <span>{formatPrice(highestPrice * 0.25)}</span>
-                  <span>₦0</span>
-                </div>
-                <div className="chartGraphColumn">
-
-                <div className="chartGraphArea">
-
-                  <svg
-                    viewBox="0 0 600 260"
-                    preserveAspectRatio="none"
-                  >
-                    {[30, 80, 130, 180, 230].map((y) => (
-                      <line
-                        key={y}
-                        x1="0"
-                        y1={y}
-                        x2="600"
-                        y2={y}
-                        className="chartGridLine"
-                      />
-                    ))}
-
-                    <defs>
-                      x<linearGradient id="chartAreaGradient" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="var(--text-color)" stopOpacity="0.25" />
-                        <stop offset="100%" stopColor="var(--text-color)" stopOpacity="0" />
-                      </linearGradient>
-                    </defs>
-
-                    <polygon
-                      points={`0,260 ${chartPoints.map((point) => `${point.x},${point.y}`).join(" ")} 600,260`}
-                      fill="url(#chartAreaGradient)"
-                    />
-
-                    <polyline
-                      points={chartPoints.map((point) => `${point.x},${point.y}`).join(" ")}
-                      className="chartLine"
-                    />
-
-                    {chartPoints.map((point) => (
-                      <circle
-                        key={point.id}
-                        cx={point.x}
-                        cy={point.y}
-                        r={point.id === vehicle.id ? 7 : 4}
-                        className={
-                          point.id === vehicle.id
-                            ? "chartActivePoint"
-                            : "chartPoint"
-                        }
-                      />
-                    ))}
-                  </svg>
-
-                  {chartPoints.map((point) => (
-                    <button
-                      key={point.id}
-                      className={`chartPointButton ${selectedChartVehicle?.id === point.id ? "selected" : ""
-                        }`}
-                      style={{
-                        left: `${(point.x / 600) * 100}%`,
-                        top: `${(point.y / 260) * 100}%`
-                      }}
-                      onClick={() => setSelectedChartVehicle(point)}
-                      aria-label={`${point.Carname}, ${formatPrice(point.numericPrice)}`}
-                    />
-                  ))}
-
-                </div>
-
-               <div className="lineChartLabels">
-                {chartPoints.map((point) => (
-                  <div key={point.id} className="chartLabel"  style={{
-                        left: `${(point.x / 600) * 100}%`,
-                      }}>
-                  <strong>{formatPrice(point.numericPrice)}</strong>
-                  <span>{point.Carname}</span>
+                  <div className="chartYAxis">
+                    <span>{formatPrice(highestPrice)}</span>
+                    <span>{formatPrice(highestPrice * 0.75)}</span>
+                    <span>{formatPrice(highestPrice * 0.5)}</span>
+                    <span>{formatPrice(highestPrice * 0.25)}</span>
+                    <span>₦0</span>
                   </div>
-                ))}
+                  <div className="chartGraphColumn">
+
+                    <div className="chartGraphArea">
+
+                      <svg
+                        viewBox="0 0 600 260"
+                        preserveAspectRatio="none"
+                      >
+                        {[30, 80, 130, 180, 230].map((y) => (
+                          <line
+                            key={y}
+                            x1="0"
+                            y1={y}
+                            x2="600"
+                            y2={y}
+                            className="chartGridLine"
+                          />
+                        ))}
+
+                        <defs>
+                          x<linearGradient id="chartAreaGradient" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stopColor="var(--text-color)" stopOpacity="0.25" />
+                            <stop offset="100%" stopColor="var(--text-color)" stopOpacity="0" />
+                          </linearGradient>
+                        </defs>
+
+                        <polygon
+                          points={`0,260 ${chartPoints.map((point) => `${point.x},${point.y}`).join(" ")} 600,260`}
+                          fill="url(#chartAreaGradient)"
+                        />
+
+                        <polyline
+                          points={chartPoints.map((point) => `${point.x},${point.y}`).join(" ")}
+                          className="chartLine"
+                        />
+
+                        {chartPoints.map((point) => (
+                          <circle
+                            key={point.id}
+                            cx={point.x}
+                            cy={point.y}
+                            r={point.id === vehicle.id ? 7 : 4}
+                            className={
+                              point.id === vehicle.id
+                                ? "chartActivePoint"
+                                : "chartPoint"
+                            }
+                          />
+                        ))}
+                      </svg>
+
+                      {chartPoints.map((point) => (
+                        <button
+                          key={point.id}
+                          className={`chartPointButton ${selectedChartVehicle?.id === point.id ? "selected" : ""
+                            }`}
+                          style={{
+                            left: `${(point.x / 600) * 100}%`,
+                            top: `${(point.y / 260) * 100}%`
+                          }}
+                          onClick={() => setSelectedChartVehicle(point)}
+                          aria-label={`${point.Carname}, ${formatPrice(point.numericPrice)}`}
+                        />
+                      ))}
+
+                    </div>
+
+                    <div className="lineChartLabels">
+                      {chartPoints.map((point) => (
+                        <div key={point.id} className="chartLabel" style={{
+                          left: `${(point.x / 600) * 100}%`,
+                        }}>
+                          <strong>{formatPrice(point.numericPrice)}</strong>
+                          <span>{point.Carname}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
               </div>
-              </div>
-              </div>
-             </div>
             </div>
 
           ) : (
@@ -501,15 +502,7 @@ const VehicleDetails = () => {
         <h2>Similar Vehicles</h2>
         <div className="similarVehiclesGrid">
           {similarVehicles.map((item) => (
-            <Link to={`/vehicle/${item.id}`} className="similarVehicleLink" key={item.id}>
-              <div className="similarVehicleCard">
-                <img src={item.Image} alt={item.Carname} />
-                <h3>{item.Carname}</h3>
-                <p>{item.Year}</p>
-                <strong>{item.Price}</strong>
-                <p className="similarVehicleAction">view Details →</p>
-              </div>
-            </Link>
+            <CollectionVehicleCard key={item.id} vehicle={item} />
           ))}
         </div>
       </section>)}
@@ -518,26 +511,11 @@ const VehicleDetails = () => {
         <p>YOUR BROWSING HISTORY</p>
         <h2>Recently Viewed</h2>
         <div className="recentlyViewedGrid">
-          {recentlyViewed
-            .filter((item) => item.id !== vehicle.id)
-            .map((item) => (
-              <Link
-                to={`/vehicle/${item.id}`}
-                className="similarVehicleLink"
-                key={item.id}
-              >
-                <div className="similarVehicleCard">
-                  <img src={item.Image} alt={item.Carname} />
-                  <h3>{item.Carname}</h3>
-                  <p>{item.Year}</p>
-                  <strong>{item.Price}</strong>
-                  <p className="similarVehicleAction">View Details →</p>
-                </div>
-              </Link>
-            ))}
+          {similarVehicles.map((item) => (
+            <CollectionVehicleCard key={item.id} vehicle={item} />
+          ))}
         </div>
       </section>}
-
     </main>
   )
 }

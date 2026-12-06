@@ -1,0 +1,84 @@
+.featuredVehicleCard {
+  min-width: 0;
+  background: var(--card-bg);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.35s ease;
+}
+
+.featuredVehicleCard:hover {
+  transform: translateY(-5px);
+}
+
+.featuredVehicleImage {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.featuredVehicleImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.featuredVehicleCard:hover .featuredVehicleImage img {
+  transform: scale(1.04);
+}
+
+.featuredVehicleInfo {
+  padding: 20px 18px 22px;
+}
+
+.featuredVehicleYear {
+  font-size: 12px;
+  opacity: 0.55;
+  margin: 0 0 7px;
+  color: var(--text-color);
+}
+
+.featuredVehicleInfo h3 {
+  font-size: 21px;
+  font-weight: 700;
+  margin: 0 0 12px;
+  color: var(--text-color);
+}
+
+.featuredVehiclePrice {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-color);
+  margin: 0 0 20px;
+}
+
+.featuredVehicleLink {
+  display: inline-block;
+  color: var(--accent-color);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  transition: opacity 0.3s ease;
+}
+
+.featuredVehicleLink:hover {
+  opacity: 0.7;
+}
+
+@media (max-width: 600px) {
+  .featuredVehicleImage {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+.featuredVehicleCard {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.featuredVehicleCard.visible {
+  opacity: 1;
+  transform: translateY(0);
+}

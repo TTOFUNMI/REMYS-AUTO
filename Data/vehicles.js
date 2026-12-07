@@ -31,6 +31,38 @@ const VehiclesArray = [
     },
 
     {
+        id: "3 wheeler-2023",
+        stockNumber: "RA011",
+        Image: "/image/3 wheeler.jpg",
+        Carname: "Futuristic 3 wheeler",
+        Year: "2022",
+        Price: "₦123,000,000",
+
+        condition: "Nigerian Used",
+        mileage: null,
+        transmission: "",
+        fuelType: "",
+        engine: "",
+        bodyType: "SUV",
+        exteriorColor: "",
+        interiorColor: "",
+        drivetrain: "",
+        location: "",
+        availability: "",
+        negotiable: null,
+
+        description: "",
+
+        features: [
+            "Spacious interior",
+            "Reverse camera",
+            "Leather seats",
+            "Power tailgate",
+            "Bluetooth connectivity"
+        ]
+    },
+
+    {
         id: "changan-uni-v-2024",
         stockNumber: "RA002",
         Image: "/image/changan uni V 2024.jpg",
@@ -63,12 +95,12 @@ const VehiclesArray = [
     },
 
     {
-        id: "ford-explorer-2016",
+        id: "dodge challenger",
         stockNumber: "RA003",
-        Image: "/image/ford explore 2016.jpg",
-        Carname: "Ford Explorer",
-        Year: "2016",
-        Price: "₦38,000,000",
+        Image: "/image/dodge challenger.jpg",
+        Carname: "Dodge Challenger",
+        Year: "2021",
+        Price: "₦79,000,000",
 
         condition: "Nigerian Used",
         mileage: null,
@@ -254,19 +286,51 @@ const VehiclesArray = [
     },
 
     {
-        id: "toyota-camry-2021",
+        id: "off Roader",
+        stockNumber: "RA011",
+        Image: "/image/off Roader.jpg",
+        Carname: "Off Roader",
+        Year: "2025",
+        Price: "₦115,000,000",
+
+        condition: "Nigerian Used",
+        mileage: null,
+        transmission: "",
+        fuelType: "",
+        engine: "",
+        bodyType: "SUV",
+        exteriorColor: "",
+        interiorColor: "",
+        drivetrain: "",
+        location: "",
+        availability: "",
+        negotiable: null,
+
+        description: "",
+
+        features: [
+            "Spacious interior",
+            "Reverse camera",
+            "Leather seats",
+            "Power tailgate",
+            "Bluetooth connectivity"
+        ]
+    },
+
+    {
+        id: "lamborghini-urus-2023",
         stockNumber: "RA009",
-        Image: "/image/toyota camry 2021.jpg",
-        Carname: "Toyota Camry",
-        Year: "2021",
-        Price: "₦55,000,000",
+        Image: "/image/lamborghini urus.jpg",
+        Carname: "Lamborghini Urus",
+        Year: "2023",
+        Price: "₦1,200,000,000",
 
         condition: "Foreign Used",
         mileage: null,
         transmission: "",
         fuelType: "",
         engine: "",
-        bodyType: "Sedan",
+        bodyType: "SUV",
         exteriorColor: "",
         interiorColor: "",
         drivetrain: "",
@@ -314,6 +378,134 @@ const VehiclesArray = [
             "Bluetooth connectivity",
             "Cruise control",
             "Comfortable interior"
+        ]
+    },
+
+    {
+        id: "hyundai palasade-2023",
+        stockNumber: "RA011",
+        Image: "/image/hyundai palasade.jpg",
+        Carname: "Hyundai Palasade",
+        Year: "2023",
+        Price: "₦97,000,000",
+
+        condition: "Nigerian Used",
+        mileage: null,
+        transmission: "",
+        fuelType: "",
+        engine: "",
+        bodyType: "SUV",
+        exteriorColor: "",
+        interiorColor: "",
+        drivetrain: "",
+        location: "",
+        availability: "",
+        negotiable: null,
+
+        description: "",
+
+        features: [
+            "Spacious interior",
+            "Reverse camera",
+            "Leather seats",
+            "Power tailgate",
+            "Bluetooth connectivity"
+        ]
+    },
+
+    {
+        id: "lamborghini revoulto-2024",
+        stockNumber: "RA011",
+        Image: "/image/Lamborghini revoulto.jpg",
+        Carname: "Lamborghini Revoulto",
+        Year: "2024",
+        Price: "₦1,500,000,000",
+
+        condition: "Nigerian Used",
+        mileage: null,
+        transmission: "",
+        fuelType: "",
+        engine: "",
+        bodyType: "SUV",
+        exteriorColor: "",
+        interiorColor: "",
+        drivetrain: "",
+        location: "",
+        availability: "",
+        negotiable: null,
+
+        description: "",
+
+        features: [
+            "Spacious interior",
+            "Reverse camera",
+            "Leather seats",
+            "Power tailgate",
+            "Bluetooth connectivity"
+        ]
+    },
+
+    {
+        id: "mclaren",
+        stockNumber: "RA011",
+        Image: "/image/mclaren.jpg",
+        Carname: "Mc Laren 720s",
+        Year: "2024",
+        Price: "₦1,600,000,000",
+
+        condition: "Nigerian Used",
+        mileage: null,
+        transmission: "",
+        fuelType: "",
+        engine: "",
+        bodyType: "SUV",
+        exteriorColor: "",
+        interiorColor: "",
+        drivetrain: "",
+        location: "",
+        availability: "",
+        negotiable: null,
+
+        description: "",
+
+        features: [
+            "Spacious interior",
+            "Reverse camera",
+            "Leather seats",
+            "Power tailgate",
+            "Bluetooth connectivity"
+        ]
+    },
+
+    {
+        id: "Maruwa",
+        stockNumber: "RA011",
+        Image: "/image/maruwa.jpg",
+        Carname: "Maruwa",
+        Year: "2014",
+        Price: "₦5,000,000",
+
+        condition: "Nigerian Used",
+        mileage: null,
+        transmission: "",
+        fuelType: "",
+        engine: "",
+        bodyType: "SUV",
+        exteriorColor: "",
+        interiorColor: "",
+        drivetrain: "",
+        location: "",
+        availability: "",
+        negotiable: null,
+
+        description: "",
+
+        features: [
+            "Spacious interior",
+            "Reverse camera",
+            "Leather seats",
+            "Power tailgate",
+            "Bluetooth connectivity"
         ]
     },
 

@@ -286,6 +286,9 @@ Please provide more information.`
             <img
               src={images[activeImage]}
               alt={vehicle.Carname}
+              fetchPriority="high"
+              loading="eager"
+              decoding="async"
             />
 
             <span className="galleryStock">
@@ -300,7 +303,12 @@ Please provide more information.`
                 className={activeImage === index ? "activeThumbnail" : ""}
                 onClick={() => setActiveImage(index)}
               >
-                <img src={image} alt={`${vehicle.Carname} ${index + 1}`} />
+                <img
+                  src={image}
+                  alt={`${vehicle.Carname} ${index + 1}`}
+                  loading="lazy"
+                  decoding="async"
+                />
               </button>
             ))}
           </div>

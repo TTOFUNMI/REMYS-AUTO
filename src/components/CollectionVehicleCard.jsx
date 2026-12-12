@@ -5,7 +5,12 @@ const CollectionVehicleCard = ({ vehicle, onRemove }) => {
     return (
         <div className="collectionVehicleCard">
             <div className="collectionVehicleImage">
-                <img src={vehicle.Image} alt={vehicle.Carname} />
+                <img
+    src={vehicle.Image}
+    alt={vehicle.Carname}
+    loading="lazy"
+    decoding="async"
+/>
 
                 <span className="collectionVehicleYear">
                     {vehicle.Year}

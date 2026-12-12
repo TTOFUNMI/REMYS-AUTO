@@ -7,6 +7,7 @@ const FeaturedVehicleSlider = () => {
     const [currentIndex, setCurrentIndex] = useState(0);
     const [featuredVehicles, setFeaturedVehicles] = useState([]);
 
+
     useEffect(() => {
         const fetchFeaturedVehicles = async () => {
             const { data, error } = await supabase
@@ -70,15 +71,15 @@ const FeaturedVehicleSlider = () => {
         <section className="featuredSlider">
             <div
                 className="featuredSlide"
-                style={{
-                    backgroundImage: `url("${featuredVehicles[currentIndex].Image}")`,
-                    backgroundSize: "cover",
-                    backgroundPosition: "center",
-                    backgroundRepeat: "no-repeat",
-                }}
                 onTouchStart={handleTouchStart}
                 onTouchEnd={handleTouchEnd}
             >
+                <img
+                    src={featuredVehicles[currentIndex].Image}
+                    alt={featuredVehicles[currentIndex].Carname}
+                    fetchPriority="high"
+                    loading="eager"
+                />
                 <div className="featuredSlideOverlay">
                     <p>{featuredVehicles[currentIndex].Year}</p>
 

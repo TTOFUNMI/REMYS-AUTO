@@ -25,8 +25,8 @@ const Navbar = () => {
 
       <ul className="navName">
         <li><a href="/vehicles">Our Vehicles</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#contact">Contact</a></li>
         <li>
           <Link to="/favourites">
             ♡ Favourites <span>{favouritesCount}</span>

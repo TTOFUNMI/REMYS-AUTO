@@ -15,6 +15,7 @@ import AdminDashboard from './admin/AdminDashBoard'
 import AdminVehicles from "./admin/AdminVehicles"
 import AdminLayout from "./admin/AdminLayout"
 import AdminEnquiries from "./admin/AdminEnquiries"
+import NotFound from './components/NotFound'
 
 function Home() {
   return (
@@ -41,6 +42,7 @@ function MainLayout() {
         <Route path="/vehicles" element={<Vehicles />} />
         <Route path="/vehicle/:id" element={<VehicleDetails />} />
         <Route path="/favourites" element={<Favourites />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
     </div>

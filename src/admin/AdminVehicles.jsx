@@ -210,6 +210,27 @@ const AdminVehicles = () => {
     setEditingVehicle(null)
   }
 
+  const handleDelete = async (id) => {
+  const confirmDelete = window.confirm(
+    "Are you sure you want to delete this vehicle?"
+  )
+
+  if (!confirmDelete) return
+
+  const { error } = await supabase
+    .from("Vehicles")
+    .delete()
+    .eq("id", id)
+
+  if (error) {
+    alert(error.message)
+    return
+  }
+
+  alert("Vehicle deleted successfully!")
+  await fetchVehicles()
+}
+
   return (
     <div className="adminVehicles">
       <div className="adminVehiclesHeader">
@@ -401,14 +422,14 @@ const AdminVehicles = () => {
               </label>
 
               <label className="adminCheckbox featuredCheckbox">
-    <input
-        type="checkbox"
-        name="is_featured"
-        checked={formData.is_featured}
-        onChange={handleChange}
-    />
-    Feature this vehicle on homepage
-</label>
+                <input
+                  type="checkbox"
+                  name="is_featured"
+                  checked={formData.is_featured}
+                  onChange={handleChange}
+                />
+                Feature this vehicle on homepage
+              </label>
 
               <textarea
                 name="description"
@@ -501,6 +522,12 @@ const AdminVehicles = () => {
                 >
                   Edit Vehicle
                 </button>
+                <button
+  className="deleteVehicleBtn"
+  onClick={() => handleDelete(vehicle.id)}
+>
+  Delete Vehicle
+</button>
               </div>
             </div>
           ))

@@ -468,3 +468,22 @@
     accent-color: #168BFF;
     cursor: pointer;
 }
+
+.deleteVehicleBtn {
+  background: rgba(220, 53, 69, 0.12);
+  color: #dc3545;
+  border: 1px solid rgba(220, 53, 69, 0.35);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.deleteVehicleBtn:hover {
+  background: #dc3545;
+  color: #fff;
+  border-color: #dc3545;
+}

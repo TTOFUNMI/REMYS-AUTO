@@ -1,0 +1,470 @@
+.adminVehicles {
+  width: 100%;
+  min-height: 100vh;
+  padding: 35px;
+  background: var(--page-bg);
+  color: var(--text-color);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.adminVehiclesHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.adminVehiclesHeader h1 {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.adminVehiclesHeader p {
+  color: #888;
+  font-size: 14px;
+}
+
+.adminVehiclesHeader button {
+  padding: 13px 20px;
+  background: #168BFF;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.adminVehiclesHeader button:hover {
+  background: #0875df;
+  transform: translateY(-2px);
+}
+
+.vehicleFormOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.vehicleFormContainer {
+  width: 100%;
+  max-width: 650px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 30px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  color: var(--text-color);
+  border-radius: 16px;
+}
+
+.vehicleFormContainer h2 {
+  font-size: 22px;
+  margin-bottom: 25px;
+}
+
+.adminVehiclesHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.adminVehiclesHeader h1 {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.adminVehiclesHeader p {
+  color: #888;
+  font-size: 14px;
+}
+
+.adminVehiclesHeader button {
+  background: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 13px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.adminVehiclesHeader button:hover {
+  background: #0878e8;
+  transform: translateY(-2px);
+}
+
+.vehicleFormContainer form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.vehicleFormContainer form input,
+.vehicleFormContainer form select,
+.vehicleFormContainer form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 14px;
+  background: var(--page-bg);
+  color: var(--text-color);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+}
+
+.vehicleFormContainer {
+  scrollbar-width: none;
+}
+
+.vehicleFormContainer::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .vehicleFormContainer form {
+    grid-template-columns: 1fr;
+  }
+
+  .vehicleFormContainer {
+    padding: 20px;
+    max-height: 85vh;
+  }
+}
+
+@media (max-width: 600px) {
+  .adminVehicles {
+    padding: 20px 15px;
+  }
+
+  .adminVehiclesHeader {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .adminVehiclesHeader button {
+    width: 100%;
+  }
+}
+
+.vehicleFormOverlay {
+  overflow-y: auto;
+}
+
+.vehicleFormContainer {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.adminVehicleListings {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.adminVehicleCard {
+    overflow: hidden;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    transition: 0.3s ease;
+}
+
+.adminVehicleCard:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-color);
+}
+
+.adminVehicleCard img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+}
+
+.adminVehicleCard > div {
+    padding: 18px;
+}
+
+.adminVehicleCard h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.adminVehicleCard p {
+    font-size: 14px;
+    color: var(--text-color);
+    opacity: 0.7;
+    margin-bottom: 8px;
+}
+
+.adminVehicleCard span {
+    display: inline-block;
+    padding: 6px 10px;
+    background: var(--accent-color);
+    color: white;
+    border-radius: 5px;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+@media (max-width: 1000px) {
+    .adminVehicleListings {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .adminVehicleListings {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .adminVehicleCard img {
+        height: 210px;
+    }
+}
+
+/* Mobile menu controls */
+.adminMenuToggle {
+    display: none;
+}
+
+.adminOverlay {
+    display: none;
+}
+
+@media (max-width: 768px) {
+
+    .adminSidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 270px;
+        min-height: 100vh;
+        z-index: 1001;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        overflow-y: auto;
+    }
+
+    .adminSidebar.showSidebar {
+        transform: translateX(0);
+    }
+
+    .adminOverlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        z-index: 1000;
+    }
+
+    .adminContent {
+        width: 100%;
+    }
+
+    .adminTopbar {
+        padding: 0 18px;
+        gap: 12px;
+    }
+
+    .adminMenuToggle {
+        display: block;
+        font-size: 23px;
+        padding: 6px 10px !important;
+        background: transparent !important;
+        border: none !important;
+        cursor: pointer;
+    }
+
+    .adminTopbar h3 {
+        font-size: 17px;
+        margin-right: auto;
+    }
+
+    .adminPageContent {
+        padding: 20px 15px;
+    }
+}
+
+/* Edit Vehicle */
+.editVehicleBtn {
+    width: 100%;
+    margin-top: 15px;
+    padding: 11px 16px;
+    background: transparent;
+    color: var(--accent-color);
+    border: 1px solid var(--accent-color);
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.editVehicleBtn:hover {
+    background: var(--accent-color);
+    color: white;
+}
+
+/* Update Vehicle */
+.updateVehicleBtn {
+    grid-column: 1 / -1;
+    padding: 14px;
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.updateVehicleBtn:hover {
+    background: #0878e8;
+    transform: translateY(-2px);
+}
+
+.updateVehicleBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Close Form */
+.closeVehicleFormBtn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    background: transparent;
+    color: var(--text-color);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.closeVehicleFormBtn:hover {
+    background: rgba(128, 128, 128, 0.12);
+}
+
+/* Choose Files */
+.vehicleFileInput {
+    grid-column: 1 / -1;
+    padding: 12px !important;
+    border: 1px dashed var(--accent-color) !important;
+    border-radius: 10px !important;
+    cursor: pointer;
+}
+
+.vehicleFileInput::file-selector-button {
+    padding: 9px 15px;
+    margin-right: 12px;
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.vehicleFileInput::file-selector-button:hover {
+    background: #0878e8;
+}
+
+/* Vehicle image previews */
+.vehicleImagePreviews {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 12px;
+    margin-top: 5px;
+}
+
+.vehiclePreviewItem {
+    height: 100px;
+    overflow: hidden;
+    border-radius: 9px;
+    border: 1px solid var(--card-border);
+    background: var(--page-bg);
+}
+
+.vehiclePreviewItem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.vehiclePreviewItem:hover img {
+    transform: scale(1.08);
+}
+
+.vehiclePreviewItem {
+    position: relative;
+}
+
+.removePreviewBtn {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 19px;
+    line-height: 1;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.removePreviewBtn:hover {
+    background: #e53935;
+    transform: scale(1.1);
+}
+
+.featuredCheckbox {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    background: rgba(22, 139, 255, 0.08);
+    border: 1px solid rgba(22, 139, 255, 0.3);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.featuredCheckbox input {
+    width: 17px !important;
+    height: 17px;
+    margin: 0;
+    padding: 0 !important;
+    accent-color: #168BFF;
+    cursor: pointer;
+}

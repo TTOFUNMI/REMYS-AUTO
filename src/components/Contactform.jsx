@@ -1,4 +1,4 @@
-
+import { supabase } from "../supabase"
 import { useState } from "react"
 import "./styles/ContactForm.css"
 
@@ -9,8 +9,26 @@ const ContactForm = () => {
   const [vehicle, setVehicle] = useState("")
   const [message, setMessage] = useState("")
 
-  const handleSubmittedForm = (e) => {
+  const handleSubmittedForm = async (e) => {
     e.preventDefault()
+
+    const { error } = await supabase
+      .from("Enquiries")
+      .insert([
+        {
+          customer_name: name,
+          phone: phone,
+          email: email,
+          vehicle_name: vehicle,
+          message: message
+        }
+      ])
+
+    if (error) {
+      console.error("Error saving enquiry:", error)
+      alert("Something went wrong. Please try again.")
+      return
+    }
 
     const whatsappMessage = `
 Hello Remy Autos!

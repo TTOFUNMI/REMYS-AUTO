@@ -1,11 +1,37 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
-import VehiclesArray from "../../Data/vehicles";
+import { supabase } from "../supabase";
 import "./styles/FeaturedVehicleSlider.css";
 
 const FeaturedVehicleSlider = () => {
-    const featuredVehicles = VehiclesArray.slice(0, 6);
     const [currentIndex, setCurrentIndex] = useState(0);
+    const [featuredVehicles, setFeaturedVehicles] = useState([]);
+
+    useEffect(() => {
+        const fetchFeaturedVehicles = async () => {
+            const { data, error } = await supabase
+                .from("Vehicles")
+                .select("*")
+                .eq("availability", "Available")
+                .eq("is_featured", true)
+                .order("created_at", { ascending: false });
+
+            if (error) {
+                console.error("Error fetching featured vehicles:", error);
+                return;
+            }
+
+            setFeaturedVehicles(data.map((vehicle) => ({
+                ...vehicle,
+                Image: vehicle.images?.[0] || "",
+                Carname: vehicle.name,
+                Year: vehicle.year ?? vehicle.manufacture_year ?? "",
+                Price: `₦${Number(vehicle.price).toLocaleString("en-NG")}`
+            })));
+        };
+
+        fetchFeaturedVehicles();
+    }, []);
 
     const nextSlide = () => {
         setCurrentIndex((prevIndex) =>
@@ -35,6 +61,10 @@ const FeaturedVehicleSlider = () => {
             prevSlide();
         }
     };
+
+    if (featuredVehicles.length === 0) {
+        return null;
+    }
 
     return (
         <section className="featuredSlider">

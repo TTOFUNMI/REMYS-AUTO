@@ -10,13 +10,18 @@ import Newsletter from './components/Newsletter'
 import Footer from './components/Footer'
 import VehicleDetails from './components/VehicleDetails'
 import Favourites from './pages/Favourites'
+import AdminLogin from './admin/AdminLogin'
+import AdminDashboard from './admin/AdminDashBoard'
+import AdminVehicles from "./admin/AdminVehicles"
+import AdminLayout from "./admin/AdminLayout"
+import AdminEnquiries from "./admin/AdminEnquiries"
 
 function Home() {
   return (
     <>
       <Hero />
       <div className="content">
-        <Vehicles featuredOnly/>
+        <Vehicles featuredOnly />
         <WhyChooseRemyAutos />
         <Contacts />
         <FAQ />
@@ -27,7 +32,7 @@ function Home() {
   )
 }
 
-function App() {
+function MainLayout() {
   return (
     <div className="thePage">
       <Navbar />
@@ -39,6 +44,22 @@ function App() {
       </Routes>
       <Footer />
     </div>
+  )
+}
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/admin/login" element={<AdminLogin />} />
+
+      <Route path="/admin" element={<AdminLayout />}>
+        <Route path="dashboard" element={<AdminDashboard />} />
+        <Route path="vehicles" element={<AdminVehicles />} />
+        <Route path="enquiries" element={<AdminEnquiries />} />
+      </Route>
+
+      <Route path="/*" element={<MainLayout />} />
+    </Routes>
   )
 }
 

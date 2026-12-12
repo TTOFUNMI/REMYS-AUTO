@@ -1,14 +1,42 @@
-import VehiclesArray from "../../Data/vehicles";
-import VehicleCard from "./VehicleCard";
-import "./styles/VehicleCard.css";
+import { useState, useEffect } from "react";
+import { supabase } from "../supabase";
 import "./styles/Vehicles.css";
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import FeaturedVehicleCard from "./FeaturedVehicleCard";
 import FeaturedVehicleSlider from "./FeaturedVehicleSlider";
 import CollectionVehicleCard from "./CollectionVehicleCard";
 
 const Vehicles = ({ featuredOnly = false }) => {
+  const [vehicles, setVehicles] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchVehicles = async () => {
+      const { data, error } = await supabase
+        .from("Vehicles")
+        .select("*")
+        .eq("availability", "Available")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        console.error("Error fetching vehicles:", error);
+      } else {
+        setVehicles(data.map((vehicle) => ({
+          ...vehicle,
+          Image: vehicle.images?.[0] || "",
+          Carname: vehicle.name,
+          Year: vehicle.year ?? vehicle.manufacture_year ?? "",
+          Price: `₦${Number(vehicle.price).toLocaleString()}`,
+          condition: vehicle.condition || "",
+          bodyType: vehicle.body_type || ""
+        })));
+      }
+
+      setLoading(false);
+    };
+
+    fetchVehicles();
+  }, []);
   const [searchTerm, setSearchTerm] = useState("");
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
@@ -17,13 +45,13 @@ const Vehicles = ({ featuredOnly = false }) => {
   const [selectBodyType, setSelectBodyType] = useState("");
   const [sortOption, setSortOption] = useState("newest");
 
-  const filteredVehicles = VehiclesArray.filter((vehicle) => {
+  const filteredVehicles = vehicles.filter((vehicle) => {
     const make = vehicle.Carname.toLowerCase();
     const term = searchTerm.toLowerCase();
     const year = Number(vehicle.Year.toString());
-    const condition = vehicle.condition.toLowerCase();
+    const condition = (vehicle.condition || "").toLowerCase();
     const vehiclePrice = Number(vehicle.Price.replace(/₦|,/g, ""));
-    const bodyType = vehicle.bodyType.toLowerCase();
+    const bodyType = (vehicle.bodyType || "").toLowerCase();
     return make.includes(term) && (minPrice === "" || vehiclePrice >= Number(minPrice)) && (maxPrice === "" || vehiclePrice <= Number(maxPrice)) && (selectedYear === "" || year === Number(selectedYear)) && (slectedCondition === "" || condition === slectedCondition) && (selectBodyType === "" || bodyType === selectBodyType);
   });
 
@@ -40,7 +68,7 @@ const Vehicles = ({ featuredOnly = false }) => {
   });
 
   const displayedVehicles = featuredOnly
-    ? VehiclesArray.slice(0, 6)
+    ? vehicles.slice(0, 6)
     : sortedVehicles;
 
   return (
@@ -139,11 +167,13 @@ const Vehicles = ({ featuredOnly = false }) => {
         </div>
       )}
       <p>
-        {displayedVehicles.length > 0
-          ? featuredOnly
-            ? `${displayedVehicles.length} Featured Vehicles`
-            : `${displayedVehicles.length} vehicles found`
-          : "No vehicles found"}
+        {loading
+          ? "Loading vehicles..."
+          : displayedVehicles.length > 0
+            ? featuredOnly
+              ? `${displayedVehicles.length} Featured Vehicles`
+              : `${displayedVehicles.length} vehicles found`
+            : "No vehicles found"}
       </p>
       <div className={`vehicleAlign ${featuredOnly ? "featuredVehicleAlign" : ""}`}>
         {displayedVehicles.map((vehicle) =>

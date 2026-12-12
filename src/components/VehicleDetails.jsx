@@ -1,18 +1,62 @@
 import { useState, useEffect } from "react"
 import { useParams, Link } from "react-router-dom"
-import VehiclesArray from "/Data/vehicles"
 import "./styles/VehicleDetails.css"
 import CollectionVehicleCard from "./CollectionVehicleCard";
+import { supabase } from "../supabase";
 
 const VehicleDetails = () => {
   const { id } = useParams()
-  const vehicle = VehiclesArray.find((item) => item.id === id)
-  const similarVehicles = VehiclesArray.filter(
+  const [dbVehicles, setDbVehicles] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [submittingEnquiry, setSubmittingEnquiry] = useState(false)
+  const [customerName, setCustomerName] = useState("")
+  const [customerPhone, setCustomerPhone] = useState("")
+  const [customerEmail, setCustomerEmail] = useState("")
+  const [enquirySuccess, setEnquirySuccess] = useState(false)
+
+  useEffect(() => {
+    const fetchVehicles = async () => {
+      const { data, error } = await supabase
+        .from("Vehicles")
+        .select("*")
+
+      if (error) {
+        console.error("Error fetching vehicles:", error);
+      } else {
+        const formattedVehicles = data.map((item) => ({
+          ...item,
+          Image: item.images?.[0] || "",
+          Carname: item.name,
+          Year: item.year ?? item.manufacture_year ?? "",
+          Price: `₦${Number(item.price).toLocaleString("en-NG")}`,
+          stockNumber: item.stock_number,
+          bodyType: item.body_type || "",
+          fuelType: item.fuel_type || "",
+          exteriorColor: item.exterior_color || "",
+          interiorColor: item.interior_color || "",
+          features: item.features || [],
+          images: item.images || []
+        }));
+
+        setDbVehicles(formattedVehicles);
+      }
+
+      setLoading(false);
+    };
+
+    fetchVehicles();
+  }, []);
+  const vehicle = dbVehicles.find((item) => String(item.id) === id);
+  console.log("Matching vehicle:", vehicle);
+  console.log("URL ID:", id);
+  console.log("Database IDs:", dbVehicles.map((item) => item.id));
+
+  const similarVehicles = dbVehicles.filter(
     (item) =>
-      item.id !== vehicle.id &&
-      item.bodyType === vehicle.bodyType &&
+      item.id !== vehicle?.id &&
+      item.bodyType === vehicle?.bodyType &&
       item.bodyType !== ""
-  ).slice(0, 3)
+  ).slice(0, 3);
   const [depositPercentage, setDepositPercentage] = useState(20)
 
   const [activeImage, setActiveImage] = useState(0)
@@ -23,6 +67,7 @@ const VehicleDetails = () => {
   const [favouritesLoaded, setFavouritesLoaded] = useState(false)
 
   useEffect(() => {
+    if (!vehicle) return;
     const savedVehicles = JSON.parse(localStorage.getItem("recentlyViewed")) || []
 
     const updatedVehicles = [
@@ -33,6 +78,37 @@ const VehicleDetails = () => {
     localStorage.setItem("recentlyViewed", JSON.stringify(updatedVehicles))
     setRecentlyViewed(updatedVehicles)
   }, [vehicle])
+
+  useEffect(() => {
+    if (!vehicle) return;
+    const favouriteVehicle = JSON.parse(localStorage.getItem("favourites")) || []
+
+    const favouritedVehicle = favouriteVehicle.some((item) => item.id === vehicle.id);
+
+    setIsFavourite(favouritedVehicle)
+    setFavouritesLoaded(true)
+  }, [vehicle?.id])
+
+  useEffect(() => {
+    if (!vehicle || !favouritesLoaded) return;
+    if (favouritesLoaded) {
+      const favouriteVehicle = JSON.parse(localStorage.getItem("favourites")) || []
+
+      if (isFavourite) {
+        const newFavouritedVehicle = favouriteVehicle.filter((item) => item.id !== vehicle.id)
+        newFavouritedVehicle.push(vehicle)
+        localStorage.setItem("favourites", JSON.stringify(newFavouritedVehicle))
+      } else {
+        const updatedFavourites = favouriteVehicle.filter((item) => item.id !== vehicle.id)
+        localStorage.setItem("favourites", JSON.stringify(updatedFavourites))
+      }
+    }
+
+  }, [isFavourite, vehicle?.id, favouritesLoaded])
+
+  if (loading) {
+    return <h2>Loading vehicle...</h2>
+  }
 
   if (!vehicle) {
     return <h2>Vehicle not found.</h2>
@@ -47,7 +123,7 @@ const VehicleDetails = () => {
   const formatPrice = (amount) =>
     `₦${Math.round(amount).toLocaleString("en-NG")}`
 
-  const chartVehicles = VehiclesArray
+  const chartVehicles = dbVehicles
     .filter((item) =>
       item.bodyType === vehicle.bodyType &&
       item.bodyType !== "" &&
@@ -124,11 +200,6 @@ const VehicleDetails = () => {
     )
   }))
 
-
-  const whatsappMessage = encodeURIComponent(
-    `Hello Remy Autos, I'm interested in the ${vehicle.Year} ${vehicle.Carname}. Stock Number: ${vehicle.stockNumber}. Please provide more information.`
-  )
-
   const handleFavourite = () => {
     if (!isFavourite) {
       setIsFavourite(true)
@@ -137,30 +208,64 @@ const VehicleDetails = () => {
     }
   }
 
-  useEffect(() => {
-    const favouriteVehicle = JSON.parse(localStorage.getItem("favourites")) || []
+  const handleVehicleEnquiry = async () => {
+    if (submittingEnquiry) return
+    if (!customerName.trim() || !customerPhone.trim() || !customerEmail.trim()) {
+      alert("Please fill in your name, phone number and email.")
+      return
+    }
+    setSubmittingEnquiry(true)
+    try {
 
-    const favouritedVehicle = favouriteVehicle.some((item) => item.id === vehicle.id);
+      const { error } = await supabase
+        .from("Enquiries")
+        .insert([
+          {
+            customer_name: customerName,
+            phone: customerPhone,
+            email: customerEmail,
+            vehicle_name: `${vehicle.Year} ${vehicle.Carname}`,
+            message: `Interested in ${vehicle.Carname}. Stock Number: ${vehicle.stockNumber}. Please provide more information.`
+          }
+        ])
 
-    setIsFavourite(favouritedVehicle)
-    setFavouritesLoaded(true)
-  }, [vehicle.id])
-
-  useEffect(() => {
-    if (favouritesLoaded) {
-      const favouriteVehicle = JSON.parse(localStorage.getItem("favourites")) || []
-
-      if (isFavourite) {
-        const newFavouritedVehicle = favouriteVehicle.filter((item) => item.id !== vehicle.id)
-        newFavouritedVehicle.push(vehicle)
-        localStorage.setItem("favourites", JSON.stringify(newFavouritedVehicle))
-      } else {
-        const updatedFavourites = favouriteVehicle.filter((item) => item.id !== vehicle.id)
-        localStorage.setItem("favourites", JSON.stringify(updatedFavourites))
+      if (error) {
+        console.error("Error saving vehicle enquiry:", error)
+        alert("Unable to send enquiry. Please try again.")
+        setSubmittingEnquiry(false)
+        return
       }
+
+      const whatsappMessage = encodeURIComponent(
+        `Hello Remy Autos!
+
+Name: ${customerName}
+Phone: ${customerPhone}
+Email: ${customerEmail}
+
+Vehicle: ${vehicle.Year} ${vehicle.Carname}
+Stock Number: ${vehicle.stockNumber}
+
+Please provide more information.`
+      )
+
+      const whatsappURL = `https://wa.me/2347045004251?text=${whatsappMessage}`
+
+      window.open(whatsappURL, "_blank", "noopener,noreferrer")
+      setEnquirySuccess(true)
+      setCustomerName("")
+      setCustomerPhone("")
+      setCustomerEmail("")
+
+    } catch (error) {
+      console.error("Unexpected enquiry error:", error)
+      alert("Something went wrong. Please try again.")
+    } finally {
+      setSubmittingEnquiry(false)
     }
 
-  }, [isFavourite, vehicle.id, favouritesLoaded])
+    setSubmittingEnquiry(false)
+  }
 
   return (
     <main className="vehicleDetailsPage">
@@ -280,14 +385,49 @@ const VehicleDetails = () => {
             </div>
           </div>
 
-          <a
-            href={`https://wa.me/2347045004251?text=${whatsappMessage}`}
-            target="_blank"
-            rel="noopener noreferrer"
+          <div className="vehicleEnquiryForm">
+            <div className="vehicleEnquiryHeading">
+              <h3>Interested in this vehicle?</h3>
+              <p>Leave your details and our team will get back to you.</p>
+            </div>
+            <input
+              type="text"
+              placeholder="Your full name"
+              value={customerName}
+              onChange={(e) => setCustomerName(e.target.value)}
+              required
+            />
+
+            <input
+              type="tel"
+              placeholder="Your phone number"
+              value={customerPhone}
+              onChange={(e) => setCustomerPhone(e.target.value)}
+              required
+            />
+
+            <input
+              type="email"
+              placeholder="Your email address"
+              value={customerEmail}
+              onChange={(e) => setCustomerEmail(e.target.value)}
+              required
+            />
+          </div>
+
+          <button
             className="summaryEnquiry"
+            onClick={handleVehicleEnquiry}
+            disabled={submittingEnquiry}
           >
-            Enquire About This Vehicle ↗
-          </a>
+            {submittingEnquiry ? "Sending Enquiry..." : "Enquire About This Vehicle ↗"}
+          </button>
+
+          {enquirySuccess && (
+            <p className="enquirySuccess">
+              Your enquiry has been submitted successfully! We'll be in touch soon.
+            </p>
+          )}
 
           <p className="summaryNote">
             Interested? Contact us directly for more information
@@ -405,7 +545,7 @@ const VehicleDetails = () => {
                         ))}
 
                         <defs>
-                          x<linearGradient id="chartAreaGradient" x1="0" y1="0" x2="0" y2="1">
+                          <linearGradient id="chartAreaGradient" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="0%" stopColor="var(--text-color)" stopOpacity="0.25" />
                             <stop offset="100%" stopColor="var(--text-color)" stopOpacity="0" />
                           </linearGradient>

@@ -1,0 +1,80 @@
+.adminLoginPage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #080808;
+  padding: 20px;
+}
+
+.adminLoginContainer {
+  width: 100%;
+  max-width: 420px;
+  padding: 40px;
+  background: #111;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  color: white;
+}
+
+.adminLoginContainer h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+.adminLoginContainer p {
+  color: #999;
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+.adminLoginContainer input {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  background: #1b1b1b;
+  border: 1px solid #333;
+  border-radius: 8px;
+  color: white;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease;
+}
+
+.adminLoginContainer input:focus {
+  border-color: #168BFF;
+}
+
+.adminLoginContainer input::placeholder {
+  color: #777;
+}
+
+.adminLoginContainer button {
+  width: 100%;
+  padding: 14px;
+  background: #168BFF;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.adminLoginContainer button:hover {
+  background: #0875df;
+}
+
+.adminLoginContainer button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.adminLoginError {
+  color: #ff5c5c !important;
+  margin-bottom: 14px !important;
+  font-size: 13px !important;
+}

@@ -1,0 +1,299 @@
+.adminEnquiries {
+    padding: 30px;
+    color: #817f7f;
+}
+
+.adminEnquiriesHeader {
+    margin-bottom: 30px;
+}
+
+.adminEnquiriesHeader h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.adminEnquiriesHeader p {
+    color: #999;
+    font-size: 14px;
+}
+
+.enquiriesList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.enquiryCard {
+    background: #171717;
+    border: 1px solid #292929;
+    border-radius: 14px;
+    padding: 22px;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.enquiryCard:hover {
+    border-color: #168BFF;
+    transform: translateY(-3px);
+}
+
+.enquiryCard h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.enquiryCard p {
+    color: #b5b5b5;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.enquiryCard strong {
+    color: #fff;
+}
+
+.enquiryActions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.enquiryActions select {
+    background: #222;
+    color: #fff;
+    border: 1px solid #383838;
+    border-radius: 7px;
+    padding: 10px;
+    outline: none;
+    cursor: pointer;
+    max-width: 100%;
+}
+
+.enquiryActions select:focus {
+    border-color: #168BFF;
+}
+
+.deleteEnquiryBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: rgba(255, 75, 75, 0.08);
+    color: #ff6262;
+    border: 1px solid rgba(255, 75, 75, 0.25);
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.deleteEnquiryBtn:hover {
+    background: #e74747;
+    border-color: #e74747;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(231, 71, 71, 0.2);
+}
+
+.deleteEnquiryBtn:active {
+    transform: scale(0.97);
+}
+
+.noEnquiries {
+    color: #999;
+    padding: 30px 0;
+}
+
+@media (max-width: 600px) {
+    .adminEnquiries {
+        padding: 18px;
+    }
+
+    .adminEnquiriesHeader h1 {
+        font-size: 23px;
+    }
+
+    .enquiriesList {
+        grid-template-columns: 1fr;
+    }
+
+    .enquiryActions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .enquiryActions select,
+    .deleteEnquiryBtn {
+        width: 100%;
+    }
+}
+
+.enquiryCount {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 9px 14px;
+    background: rgba(22, 139, 255, 0.1);
+    border: 1px solid rgba(22, 139, 255, 0.3);
+    border-radius: 8px;
+    color: #168BFF;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.statusBadge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    margin: 8px 0 15px;
+    border: 1px solid transparent;
+}
+
+.status-new {
+    color: #168BFF;
+    background: rgba(22, 139, 255, 0.12);
+    border-color: rgba(22, 139, 255, 0.3);
+}
+
+.status-contacted {
+    color: #e8b44f;
+    background: rgba(232, 180, 79, 0.12);
+    border-color: rgba(232, 180, 79, 0.3);
+}
+
+.status-interested {
+    color: #b58aff;
+    background: rgba(181, 138, 255, 0.12);
+    border-color: rgba(181, 138, 255, 0.3);
+}
+
+.status-completed {
+    color: #45cf91;
+    background: rgba(69, 207, 145, 0.12);
+    border-color: rgba(69, 207, 145, 0.3);
+}
+
+.status-closed {
+    color: #ff7070;
+    background: rgba(255, 112, 112, 0.12);
+    border-color: rgba(255, 112, 112, 0.3);
+}
+
+.enquiryFilters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.enquiryFilters button {
+    padding: 9px 16px;
+    background: #191919;
+    color: #999;
+    border: 1px solid #303030;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.enquiryFilters button:hover {
+    color: #fff;
+    border-color: #168BFF;
+}
+
+.enquiryFilters button.active {
+    background: #168BFF;
+    color: #fff;
+    border-color: #168BFF;
+    box-shadow: 0 4px 15px rgba(22, 139, 255, 0.2);
+}
+
+.enquirySearch {
+    margin-top: 20px;
+    max-width: 500px;
+}
+
+.enquirySearch input {
+    width: 100%;
+    padding: 14px 16px;
+    background: #171717;
+    color: #fff;
+    border: 1px solid #303030;
+    border-radius: 9px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.enquirySearch input::placeholder {
+    color: #777;
+}
+
+.enquirySearch input:focus {
+    border-color: #168BFF;
+    box-shadow: 0 0 0 3px rgba(22, 139, 255, 0.1);
+}
+
+.enquiryContactActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.enquiryContactActions a {
+    flex: 1;
+    min-width: 75px;
+    text-align: center;
+    text-decoration: none;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.whatsappBtn {
+    background: rgba(37, 211, 102, 0.1);
+    border: 1px solid rgba(37, 211, 102, 0.3);
+    color: #25d366;
+}
+
+.whatsappBtn:hover {
+    background: #25d366;
+    color: #fff;
+}
+
+.callBtn {
+    background: rgba(22, 139, 255, 0.1);
+    border: 1px solid rgba(22, 139, 255, 0.3);
+    color: #168bff;
+}
+
+.callBtn:hover {
+    background: #168bff;
+    color: #fff;
+}
+
+.emailBtn {
+    background: rgba(181, 138, 255, 0.1);
+    border: 1px solid rgba(181, 138, 255, 0.3);
+    color: #b58aff;
+}
+
+.emailBtn:hover {
+    background: #b58aff;
+    color: #fff;
+}
+
+.enquiryContactActions a:active {
+    transform: scale(0.97);
+}

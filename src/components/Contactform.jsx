@@ -8,6 +8,7 @@ const ContactForm = () => {
   const [email, setEmail] = useState("")
   const [vehicle, setVehicle] = useState("")
   const [message, setMessage] = useState("")
+  const [enquirySuccess, setEnquirySuccess] = useState(false)
 
   const handleSubmittedForm = async (e) => {
     e.preventDefault()
@@ -45,6 +46,12 @@ ${message}
     const whatsappURL = `https://wa.me/2347045004251?text=${encodeURIComponent(whatsappMessage)}`
 
     window.open(whatsappURL, "_blank", "noopener,noreferrer")
+    setEnquirySuccess(true)
+    setName("")
+setPhone("")
+setEmail("")
+setVehicle("")
+setMessage("")
   }
 
   return (
@@ -120,6 +127,11 @@ ${message}
         <button type="submit" className="enquirySubmit">
           Send Enquiry via WhatsApp
         </button>
+        {enquirySuccess && (
+  <p className="enquirySuccess">
+    Your enquiry has been submitted successfully! We'll be in touch soon.
+  </p>
+)}
       </form>
     </section>
   )

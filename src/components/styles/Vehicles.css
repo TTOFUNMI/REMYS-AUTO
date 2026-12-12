@@ -299,3 +299,10 @@
     grid-template-columns: 1fr;
   }
 }
+
+.inventorySection {
+  padding: 90px 5% 100px;
+  padding-top: 2px;
+  max-width: 1500px;
+  margin: 0 auto;
+}

@@ -15,7 +15,6 @@ import {
 const Navbar = () => {
   const { theme, toggleTheme } = useTheme()
   const [favouritesCount, setFavouritesCount] = useState(0);
-  const [scrolled, setScrolled] = useState(false);
 
 
   const location = useLocation();
@@ -27,19 +26,9 @@ const Navbar = () => {
     setFavouritesCount(storedFavourites.length);
   }, [location.pathname]);
 
-  useEffect(() => {
-  const handleScroll = () => {
-    setScrolled(window.scrollY > 40);
-  };
-
-  window.addEventListener("scroll", handleScroll);
-
-  return () => window.removeEventListener("scroll", handleScroll);
-}, []);
-
 
   return (
-    <nav className={`navBox ${scrolled ? "scrolled" : ""}`}>
+    <nav className="navBox">
       <Link className="siteName" to="/">
         <span className="desktopBrand">Remys Autos</span>
         <span className="mobileBrand">REMYS</span>
@@ -47,10 +36,10 @@ const Navbar = () => {
 
       <ul className="navName">
         <li>
-          <NavLink to="/vehicles">
+          <Link to="/vehicles">
             <CarFront size={17} />
             Our Vehicles
-          </NavLink>
+          </Link>
         </li>
 
         <li>
@@ -70,7 +59,8 @@ const Navbar = () => {
         <li>
           <NavLink to="/favourites">
             <Heart size={17} />
-            Favourites <span>{favouritesCount}</span>
+            <span className="favouritesText">Favourites</span>
+            <span className="favouritesTextNumber">{favouritesCount}</span>
           </NavLink>
         </li>
       </ul>
@@ -81,11 +71,7 @@ const Navbar = () => {
         aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
         title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
       >
-        {theme === "dark" ? (
-          <Sun size={19} />
-        ) : (
-          <Moon size={19} />
-        )}
+        {theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}
       </button>
     </nav>
   )

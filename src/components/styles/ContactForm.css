@@ -6,6 +6,8 @@
 .contactFormHeading {
   max-width: 600px;
   margin-bottom: 35px;
+  margin: auto;
+  text-align: center;
 }
 
 .formEyebrow {
@@ -33,6 +35,7 @@
   border: 1px solid var(--card-border);
   border-radius: 20px;
   background: var(--card-bg);
+  margin: auto;
 }
 
 .formGroup {

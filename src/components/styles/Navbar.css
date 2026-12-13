@@ -13,8 +13,8 @@
   z-index: 1000;
 
   background: rgba(20, 20, 20, 0.65);
-  backdrop-filter: blur(5px) saturate(200%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+-webkit-backdrop-filter: blur(20px) saturate(180%);
 
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 18px;
@@ -25,6 +25,23 @@
 
   color: #fff;
   gap: 1rem;
+
+  transition:
+  padding 0.35s ease,
+  margin 0.35s ease,
+  background 0.35s ease,
+  border-color 0.35s ease,
+  box-shadow 0.35s ease;
+}
+
+.navName a.active {
+  color: var(--accent-color);
+  background: rgba(217, 119, 54, 0.10);
+  border-color: rgba(217, 119, 54, 0.25);
+}
+
+.navName a.active svg {
+  color: var(--accent-color);
 }
 
 .siteName {
@@ -111,37 +128,109 @@
   border-color: rgba(0, 0, 0, 0.1);
 }
 
+.mobileBrand {
+  display: none;
+}
+
 [data-theme="light"] .themeToggle {
   color: #151515;
   background: rgba(0, 0, 0, 0.05);
   border-color: rgba(0, 0, 0, 0.12);
 }
 
+.navName a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.navName a svg {
+  color: var(--accent-color);
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.navName a:hover svg {
+  transform: translateY(-2px);
+}
+
+.navName a span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 2px;
+  border-radius: 50px;
+  background: var(--accent-color);
+  color: #fff;
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.navBox.scrolled {
+  margin-top: 8px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  background: rgba(15, 15, 15, 0.92);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+  transition: all 0.35s ease;
+}
+
+[data-theme="light"] .navBox.scrolled {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(0, 0, 0, 0.12);
+}
 
 @media (max-width: 700px) {
   .navBox {
-    width: calc(100% - 24px);
-    padding: 12px 14px;
-    gap: 8px;
-    flex-wrap: wrap;
+    width: calc(100% - 20px);
+    padding: 10px 12px;
+    gap: 4px;
+    flex-wrap: nowrap;
   }
 
   .siteName {
-    font-size: 18px;
+    font-size: 16px;
+    letter-spacing: 0;
   }
 
   .navName {
+    display: flex;
+    align-items: center;
     gap: 2px;
+    flex: 1;
+    justify-content: flex-end;
+    min-width: 0;
   }
 
   .navName a {
-    padding: 8px;
-    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 7px 6px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  .navName a svg {
+    width: 14px;
+    height: 14px;
   }
 
   .themeToggle {
-    width: 34px;
-    height: 34px;
-    font-size: 18px;
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
   }
+
+  .desktopBrand {
+  display: none;
+}
+
+.mobileBrand {
+  display: inline;
+}
 }

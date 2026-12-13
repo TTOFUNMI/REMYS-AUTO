@@ -44,7 +44,7 @@
 }
 
 .adminLoginContainer input:focus {
-  border-color: #168BFF;
+  border-color: var(--accent-color);
 }
 
 .adminLoginContainer input::placeholder {
@@ -54,7 +54,7 @@
 .adminLoginContainer button {
   width: 100%;
   padding: 14px;
-  background: #168BFF;
+  background: var(--accent-color);
   color: white;
   border: none;
   border-radius: 8px;

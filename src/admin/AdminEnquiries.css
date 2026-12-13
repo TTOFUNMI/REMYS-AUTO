@@ -32,7 +32,7 @@
 }
 
 .enquiryCard:hover {
-    border-color: #168BFF;
+    border-color: var(--accent-color);
     transform: translateY(-3px);
 }
 
@@ -74,7 +74,7 @@
 }
 
 .enquiryActions select:focus {
-    border-color: #168BFF;
+    border-color: var(--accent-color);
 }
 
 .deleteEnquiryBtn {
@@ -140,7 +140,7 @@
     background: rgba(22, 139, 255, 0.1);
     border: 1px solid rgba(22, 139, 255, 0.3);
     border-radius: 8px;
-    color: #168BFF;
+    color: var(--accent-color);
     font-size: 13px;
     font-weight: 600;
 }
@@ -157,7 +157,7 @@
 }
 
 .status-new {
-    color: #168BFF;
+    color: var(--accent-color);
     background: rgba(22, 139, 255, 0.12);
     border-color: rgba(22, 139, 255, 0.3);
 }
@@ -206,13 +206,13 @@
 
 .enquiryFilters button:hover {
     color: #fff;
-    border-color: #168BFF;
+    border-color: var(--accent-color);
 }
 
 .enquiryFilters button.active {
-    background: #168BFF;
+    background: var(--accent-color);
     color: #fff;
-    border-color: #168BFF;
+    border-color: var(--accent-color);
     box-shadow: 0 4px 15px rgba(22, 139, 255, 0.2);
 }
 
@@ -238,7 +238,7 @@
 }
 
 .enquirySearch input:focus {
-    border-color: #168BFF;
+    border-color: var(--accent-color);
     box-shadow: 0 0 0 3px rgba(22, 139, 255, 0.1);
 }
 
@@ -275,11 +275,11 @@
 .callBtn {
     background: rgba(22, 139, 255, 0.1);
     border: 1px solid rgba(22, 139, 255, 0.3);
-    color: #168bff;
+    color: var(--accent-color);
 }
 
 .callBtn:hover {
-    background: #168bff;
+    background: var(--accent-color);
     color: #fff;
 }
 

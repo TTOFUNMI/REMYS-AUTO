@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://remys-auto.vercel.app/sitemap.xml
+Sitemap: https://remys-auto.vercel.app/api/sitemap

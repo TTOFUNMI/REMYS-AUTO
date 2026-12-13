@@ -1395,16 +1395,16 @@
 }
 
 .vehicleEnquiryForm input:focus {
-  border-color: #168BFF;
+  border-color: var(--accent-color);
   box-shadow: 0 0 0 3px rgba(22, 139, 255, 0.12);
 }
 
 .summaryEnquiry {
   width: 100%;
   padding: 16px;
-  border: 1px solid #168BFF;
+  border: 1px solid var(--accent-color);
   border-radius: 8px;
-  background: #168BFF;
+  background: var(--accent-color);
   color: #fff;
   font-family: inherit;
   font-size: 14px;
@@ -1415,7 +1415,7 @@
 
 .summaryEnquiry:hover {
   background: transparent;
-  color: #168BFF;
+  color: var(--accent-color);
 }
 
 .summaryEnquiry:disabled {

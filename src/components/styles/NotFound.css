@@ -14,7 +14,7 @@
   font-size: clamp(6rem, 15vw, 12rem);
   font-weight: 800;
   line-height: 1;
-  color: #168BFF;
+  color: var(--accent-color);
   margin-bottom: 15px;
   letter-spacing: -8px;
 }
@@ -34,7 +34,7 @@
 .notFoundBtn {
   display: inline-block;
   padding: 14px 28px;
-  background: #168BFF;
+  background: var(--accent-color);
   color: #fff;
   text-decoration: none;
   border-radius: 8px;

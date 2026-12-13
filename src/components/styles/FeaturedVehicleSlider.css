@@ -71,8 +71,8 @@ color: white;
 }
 
 .sliderArrow:hover {
-  background: #168BFF;
-  border-color: #168BFF;
+  background: var(--accent-color);
+  border-color: var(--accent-color);
 }
 
 .featuredSlideOverlay h2 {
@@ -92,7 +92,7 @@ color: white;
 .featuredSlideButton {
   display: inline-block;
   padding: 14px 28px;
-  background: #168BFF;
+  background: var(--accent-color);
   color: white;
   text-decoration: none;
   border-radius: 5px;
@@ -126,7 +126,7 @@ color: white;
 .sliderIndicators button.activeIndicator {
   width: 28px;
   border-radius: 10px;
-  background: #168BFF;
+  background: var(--accent-color);
 }
 
 @media (max-width: 700px) {

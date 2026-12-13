@@ -47,6 +47,91 @@ const VehicleDetails = () => {
     fetchVehicles();
   }, []);
   const vehicle = dbVehicles.find((item) => String(item.id) === id);
+
+  useEffect(() => {
+    if (!vehicle) return;
+
+    document.title = `${vehicle.Year} ${vehicle.Carname} for Sale in Lagos | Remys Autos`;
+    const metaDescription = document.querySelector('meta[name="description"]');
+
+    if (metaDescription) {
+      metaDescription.setAttribute(
+        "content",
+        `${vehicle.Year} ${vehicle.Carname} for sale in ${vehicle.location || "Lagos"}, Nigeria. View specifications, price and enquire with Remys Autos.`.slice(0, 160)
+      );
+    }
+      let canonical = document.querySelector('link[rel="canonical"]');
+
+      if (!canonical) {
+        canonical = document.createElement("link");
+        canonical.setAttribute("rel", "canonical");
+        document.head.appendChild(canonical);
+      }
+
+      canonical.setAttribute(
+        "href",
+        `https://remys-auto.vercel.app/vehicle/${vehicle.id}`
+      );
+
+      const ogTitle = document.querySelector('meta[property="og:title"]');
+
+      if (ogTitle) {
+        ogTitle.setAttribute(
+          "content",
+          `${vehicle.Year} ${vehicle.Carname} for Sale | Remys Autos`
+        );
+      }
+
+      const ogDescription = document.querySelector('meta[property="og:description"]');
+
+      if (ogDescription) {
+        ogDescription.setAttribute(
+          "content",
+          `${vehicle.Year} ${vehicle.Carname} for sale in ${vehicle.location || "Lagos"}, Nigeria. View specifications and enquire with Remys Autos.`.slice(0, 160)
+        );
+      }
+
+      let structuredData = document.querySelector(
+        'script[type="application/ld+json"]'
+      );
+
+      if (!structuredData) {
+        structuredData = document.createElement("script");
+        structuredData.type = "application/ld+json";
+        document.head.appendChild(structuredData);
+      }
+
+      structuredData.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Product",
+        name: `${vehicle.Year} ${vehicle.Carname}`,
+        description: vehicle.description || `${vehicle.Carname} for sale in Lagos, Nigeria.`,
+        image: vehicle.images,
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: vehicle.location || "Lagos",
+          addressCountry: "NG"
+        },
+        brand: {
+          "@type": "Brand",
+          name: vehicle.manufacturer || vehicle.Carname.split(" ")[0]
+        },
+        offers: {
+          "@type": "Offer",
+          price: Number(vehicle.price),
+          priceCurrency: "NGN",
+          availability: vehicle.availability === "Available"
+            ? "https://schema.org/InStock"
+            : "https://schema.org/OutOfStock",
+          itemCondition: vehicle.condition === "Brand New"
+            ? "https://schema.org/NewCondition"
+            : "https://schema.org/UsedCondition",
+          url: `https://remys-auto.vercel.app/vehicle/${vehicle.id}`
+        }
+      });
+
+    }, [vehicle]);
+    
   console.log("Matching vehicle:", vehicle);
   console.log("URL ID:", id);
   console.log("Database IDs:", dbVehicles.map((item) => item.id));

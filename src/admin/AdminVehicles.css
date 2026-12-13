@@ -27,7 +27,7 @@
 
 .adminVehiclesHeader button {
   padding: 13px 20px;
-  background: #168BFF;
+  background: var(--accent-color);
   color: white;
   border: none;
   border-radius: 8px;
@@ -465,7 +465,7 @@
     height: 17px;
     margin: 0;
     padding: 0 !important;
-    accent-color: #168BFF;
+    accent-color: var(--accent-color);
     cursor: pointer;
 }
 

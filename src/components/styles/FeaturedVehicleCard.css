@@ -1,13 +1,16 @@
 .featuredVehicleCard {
   min-width: 0;
   background: var(--card-bg);
+  border: 1px solid rgba(128, 128, 128, 0.15);
   border-radius: 20px;
   overflow: hidden;
-  transition: transform 0.35s ease;
+  transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
 }
 
 .featuredVehicleCard:hover {
-  transform: translateY(-5px);
+  transform: translateY(-7px);
+  border-color: var(--accent-color);
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.16);
 }
 
 .featuredVehicleImage {
@@ -46,24 +49,51 @@
   color: var(--text-color);
 }
 
-.featuredVehiclePrice {
-  font-size: 20px;
-  font-weight: 700;
+.featuredVehicleSpecs span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: rgba(128, 128, 128, 0.08);
+  border-radius: 6px;
   color: var(--text-color);
-  margin: 0 0 20px;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.featuredVehicleSpecs svg {
+  color: var(--accent-color);
+  flex-shrink: 0;
+}
+
+.featuredVehiclePrice {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  color: var(--accent-color);
+  margin: 12px 0 20px;
 }
 
 .featuredVehicleLink {
-  display: inline-block;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 13px 16px;
+  border: 1px solid var(--accent-color);
+  border-radius: 7px;
   color: var(--accent-color);
   text-decoration: none;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
-  transition: opacity 0.3s ease;
+  transition: all 0.3s ease;
 }
 
 .featuredVehicleLink:hover {
-  opacity: 0.7;
+  background: var(--accent-color);
+  color: white;
+  transform: translateY(-2px);
 }
 
 @media (max-width: 600px) {
@@ -81,4 +111,28 @@
 .featuredVehicleCard.visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+.featuredVehicleDescription {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--text-color);
+  opacity: 0.65;
+  margin: 8px 0 14px;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.featuredVehiclePriceGroup > span {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--text-color);
+  opacity: 0.5;
+  margin-bottom: 5px;
+  padding-top: 10px;
 }

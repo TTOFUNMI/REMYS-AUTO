@@ -3,6 +3,17 @@ import { useParams, Link } from "react-router-dom"
 import "./styles/VehicleDetails.css"
 import CollectionVehicleCard from "./CollectionVehicleCard";
 import { supabase } from "../supabase";
+import {
+  Gauge,
+  Fuel,
+  Settings2,
+  Route,
+  CarFront,
+  Palette,
+  ShieldCheck,
+  MapPin,
+  ClipboardCheck
+} from "lucide-react";
 
 const VehicleDetails = () => {
   const { id } = useParams()
@@ -13,6 +24,7 @@ const VehicleDetails = () => {
   const [customerPhone, setCustomerPhone] = useState("")
   const [customerEmail, setCustomerEmail] = useState("")
   const [enquirySuccess, setEnquirySuccess] = useState(false)
+
 
   useEffect(() => {
     const fetchVehicles = async () => {
@@ -60,78 +72,78 @@ const VehicleDetails = () => {
         `${vehicle.Year} ${vehicle.Carname} for sale in ${vehicle.location || "Lagos"}, Nigeria. View specifications, price and enquire with Remys Autos.`.slice(0, 160)
       );
     }
-      let canonical = document.querySelector('link[rel="canonical"]');
+    let canonical = document.querySelector('link[rel="canonical"]');
 
-      if (!canonical) {
-        canonical = document.createElement("link");
-        canonical.setAttribute("rel", "canonical");
-        document.head.appendChild(canonical);
-      }
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.setAttribute("rel", "canonical");
+      document.head.appendChild(canonical);
+    }
 
-      canonical.setAttribute(
-        "href",
-        `https://remys-auto.vercel.app/vehicle/${vehicle.id}`
+    canonical.setAttribute(
+      "href",
+      `https://remys-auto.vercel.app/vehicle/${vehicle.id}`
+    );
+
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+
+    if (ogTitle) {
+      ogTitle.setAttribute(
+        "content",
+        `${vehicle.Year} ${vehicle.Carname} for Sale | Remys Autos`
       );
+    }
 
-      const ogTitle = document.querySelector('meta[property="og:title"]');
+    const ogDescription = document.querySelector('meta[property="og:description"]');
 
-      if (ogTitle) {
-        ogTitle.setAttribute(
-          "content",
-          `${vehicle.Year} ${vehicle.Carname} for Sale | Remys Autos`
-        );
-      }
-
-      const ogDescription = document.querySelector('meta[property="og:description"]');
-
-      if (ogDescription) {
-        ogDescription.setAttribute(
-          "content",
-          `${vehicle.Year} ${vehicle.Carname} for sale in ${vehicle.location || "Lagos"}, Nigeria. View specifications and enquire with Remys Autos.`.slice(0, 160)
-        );
-      }
-
-      let structuredData = document.querySelector(
-        'script[type="application/ld+json"]'
+    if (ogDescription) {
+      ogDescription.setAttribute(
+        "content",
+        `${vehicle.Year} ${vehicle.Carname} for sale in ${vehicle.location || "Lagos"}, Nigeria. View specifications and enquire with Remys Autos.`.slice(0, 160)
       );
+    }
 
-      if (!structuredData) {
-        structuredData = document.createElement("script");
-        structuredData.type = "application/ld+json";
-        document.head.appendChild(structuredData);
+    let structuredData = document.querySelector(
+      'script[type="application/ld+json"]'
+    );
+
+    if (!structuredData) {
+      structuredData = document.createElement("script");
+      structuredData.type = "application/ld+json";
+      document.head.appendChild(structuredData);
+    }
+
+    structuredData.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: `${vehicle.Year} ${vehicle.Carname}`,
+      description: vehicle.description || `${vehicle.Carname} for sale in Lagos, Nigeria.`,
+      image: vehicle.images,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: vehicle.location || "Lagos",
+        addressCountry: "NG"
+      },
+      brand: {
+        "@type": "Brand",
+        name: vehicle.manufacturer || vehicle.Carname.split(" ")[0]
+      },
+      offers: {
+        "@type": "Offer",
+        price: Number(vehicle.price),
+        priceCurrency: "NGN",
+        availability: vehicle.availability === "Available"
+          ? "https://schema.org/InStock"
+          : "https://schema.org/OutOfStock",
+        itemCondition: vehicle.condition === "Brand New"
+          ? "https://schema.org/NewCondition"
+          : "https://schema.org/UsedCondition",
+        url: `https://remys-auto.vercel.app/vehicle/${vehicle.id}`
       }
+    });
 
-      structuredData.textContent = JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "Product",
-        name: `${vehicle.Year} ${vehicle.Carname}`,
-        description: vehicle.description || `${vehicle.Carname} for sale in Lagos, Nigeria.`,
-        image: vehicle.images,
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: vehicle.location || "Lagos",
-          addressCountry: "NG"
-        },
-        brand: {
-          "@type": "Brand",
-          name: vehicle.manufacturer || vehicle.Carname.split(" ")[0]
-        },
-        offers: {
-          "@type": "Offer",
-          price: Number(vehicle.price),
-          priceCurrency: "NGN",
-          availability: vehicle.availability === "Available"
-            ? "https://schema.org/InStock"
-            : "https://schema.org/OutOfStock",
-          itemCondition: vehicle.condition === "Brand New"
-            ? "https://schema.org/NewCondition"
-            : "https://schema.org/UsedCondition",
-          url: `https://remys-auto.vercel.app/vehicle/${vehicle.id}`
-        }
-      });
+  }, [vehicle]);
 
-    }, [vehicle]);
-    
   console.log("Matching vehicle:", vehicle);
   console.log("URL ID:", id);
   console.log("Database IDs:", dbVehicles.map((item) => item.id));
@@ -240,6 +252,19 @@ const VehicleDetails = () => {
       vehicle.Image
     ]
 
+  const specificationIcons = {
+    "Mileage": Gauge,
+    "Transmission": Settings2,
+    "Fuel Type": Fuel,
+    "Engine": Settings2,
+    "Drivetrain": Route,
+    "Body Type": CarFront,
+    "Exterior Colour": Palette,
+    "Interior Colour": Palette,
+    "Features": ShieldCheck,
+    "Condition": ClipboardCheck,
+    "Location": MapPin
+  };
 
   const specificationGroups = [
     {
@@ -351,6 +376,20 @@ Please provide more information.`
 
     setSubmittingEnquiry(false)
   }
+
+  const getFeatureIcon = (feature) => {
+    const name = feature.toLowerCase();
+
+    if (name.includes("sunroof")) return CarFront;
+    if (name.includes("leather")) return Palette;
+    if (name.includes("camera")) return ShieldCheck;
+    if (name.includes("parking")) return CarFront;
+    if (name.includes("airbag")) return ShieldCheck;
+    if (name.includes("bluetooth")) return Settings2;
+    if (name.includes("cruise")) return Gauge;
+
+    return ClipboardCheck;
+  };
 
   return (
     <main className="vehicleDetailsPage">
@@ -564,6 +603,11 @@ Please provide more information.`
                     {group.items.length > 0 ? (
                       group.items.map(([label, value]) => (
                         <div className="specificationItem" key={label}>
+                          {(() => {
+                            const Icon = specificationIcons[label];
+                            return Icon ? <Icon size={18} strokeWidth={1.7} /> : null;
+                          })()}
+
                           <span>{label}</span>
                           <strong>{value}</strong>
                         </div>
@@ -723,7 +767,10 @@ Please provide more information.`
         <div className="vehicleFeaturesGrid">
           {vehicle.features.map((feature, index) => (
             <div key={index} className="vehicleFeature">
-              <span>✓</span>
+              {(() => {
+                const Icon = getFeatureIcon(feature);
+                return <Icon size={18} strokeWidth={1.7} />;
+              })()}
               {feature}
             </div>
           ))}

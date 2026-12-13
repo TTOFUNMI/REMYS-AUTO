@@ -27,8 +27,12 @@ const Vehicles = ({ featuredOnly = false }) => {
           Carname: vehicle.name,
           Year: vehicle.year ?? vehicle.manufacture_year ?? "",
           Price: `₦${Number(vehicle.price).toLocaleString()}`,
+          Mileage: vehicle.mileage || "",
+          Transmission: vehicle.transmission || "",
+          FuelType: vehicle.fuel_type || "",
+          Description: vehicle.description || "",
           condition: vehicle.condition || "",
-          bodyType: vehicle.body_type || ""
+          bodyType: vehicle.body_type || "",
         })));
       }
 

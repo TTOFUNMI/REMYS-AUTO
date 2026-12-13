@@ -438,13 +438,31 @@
   border-bottom: 1px solid var(--card-border);
 }
 
+.specificationItem {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-color);
+}
+
+.specificationItem svg {
+  flex-shrink: 0;
+  color: var(--accent-color);
+  opacity: 0.9;
+}
+
 .specificationItem span {
-  font-size: 11px;
-  opacity: .55;
+  flex: 1;
+  font-size: 14px;
+  opacity: 0.65;
 }
 
 .specificationItem strong {
   font-size: 14px;
+  font-weight: 600;
+  text-align: right;
 }
 
 /* Features */
@@ -463,12 +481,23 @@
 .vehicleFeature {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 18px;
-  border: 1px solid var(--card-border);
+  gap: 14px;
+  padding: 17px 20px;
+  border: 1px solid var(--border-color);
   border-radius: 10px;
-  background: var(--card-bg);
-  font-size: 13px;
+  color: var(--text-color);
+  font-size: 14px;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.vehicleFeature svg {
+  flex-shrink: 0;
+  color: var(--accent-color);
+}
+
+.vehicleFeature:hover {
+  border-color: var(--accent-color);
+  transform: translateY(-3px);
 }
 
 .vehicleFeature span {

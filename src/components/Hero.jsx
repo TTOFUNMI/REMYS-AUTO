@@ -1,4 +1,3 @@
-
 import "./styles/Hero.css"
 
 const Hero = () => {
@@ -31,7 +30,7 @@ const Hero = () => {
       <div className="heroVisual">
         <img
           className="heroImage"
-          src="image/gle 63s.jpg"
+          src="/image/remy-autos-logo.png.png"
           alt="Mercedes-Benz GLE 63 S"
         />
       </div>

@@ -38,7 +38,7 @@ const Navbar = () => {
         <li>
           <Link to="/vehicles">
             <CarFront size={17} />
-            Our Vehicles
+            Vehicles
           </Link>
         </li>
 

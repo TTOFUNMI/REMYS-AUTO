@@ -16,7 +16,7 @@ body,
   --button-bg: #FFFFFF;
   --button-text: #0B0B0B;
   color-scheme: dark;
-  --accent-color: #D97736;
+  --accent-color: #df0a0a;
 }
 
 [data-theme="light"] {
@@ -27,7 +27,7 @@ body,
   --button-bg: #0B0B0B;
   --button-text: #FFFFFF;
   color-scheme: light;
-  --accent-color: #D97736;
+  --accent-color: #df0a0a;
 }
 
 html {

@@ -403,6 +403,7 @@ Please provide more information.`
       </div>
 
       <section className="vehicleMain">
+        <div className="vehicleLeftColumn">
 
         <div className="vehicleGallery">
 
@@ -437,6 +438,78 @@ Please provide more information.`
             ))}
           </div>
 
+        </div>
+
+        <div className="mobileVehicleIntro">
+  <p className="summaryEyebrow">REMY AUTOS / VEHICLE DETAILS</p>
+
+  <h1>{vehicle.Carname}</h1>
+
+  <button
+    className={`favouriteButton ${isFavourite ? "active" : ""}`}
+    onClick={handleFavourite}
+  >
+    {!isFavourite ? "♡" : "♥"}
+  </button>
+
+  <p className="summaryYear">{vehicle.Year} MODEL</p>
+
+  <div className="summaryPrice">
+    <h2>{vehicle.Price}</h2>
+    {vehicle.negotiable && <span>Negotiable</span>}
+  </div>
+</div>
+
+         <section className="vehicleSpecifications">
+          <div className="specificationHeading">
+            <div>
+              <p>GET TO KNOW THE VEHICLE</p>
+              <h2>Specifications</h2>
+            </div>
+          </div>
+
+          <div className="specificationAccordion">
+            {specificationGroups.map((group) => (
+              <div className="specificationGroup" key={group.title}>
+                <button
+                  className="specificationToggle"
+                  onClick={() =>
+                    setOpenSpecification(
+                      openSpecification === group.title ? null : group.title
+                    )
+                  }
+                >
+                  <span>{group.title}</span>
+                  <span className="specificationIcon">
+                    {openSpecification === group.title ? "−" : "+"}
+                  </span>
+                </button>
+
+                {openSpecification === group.title && (
+                  <div className="specificationContent">
+                    {group.items.length > 0 ? (
+                      group.items.map(([label, value]) => (
+                        <div className="specificationItem" key={label}>
+                          {(() => {
+                            const Icon = specificationIcons[label];
+                            return Icon ? <Icon size={18} strokeWidth={1.7} /> : null;
+                          })()}
+
+                          <span>{label}</span>
+                          <strong>{value}</strong>
+                        </div>
+                      ))
+                    ) : (
+                      <p className="specificationEmpty">
+                        Information coming soon.
+                      </p>
+                    )}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
         </div>
 
         <div className="vehicleSummary">
@@ -570,63 +643,7 @@ Please provide more information.`
 
       </section>
 
-
-      <div className="vehicleDataLayout">
-
-        <section className="vehicleSpecifications">
-          <div className="specificationHeading">
-            <div>
-              <p>GET TO KNOW THE VEHICLE</p>
-              <h2>Specifications</h2>
-            </div>
-          </div>
-
-          <div className="specificationAccordion">
-            {specificationGroups.map((group) => (
-              <div className="specificationGroup" key={group.title}>
-                <button
-                  className="specificationToggle"
-                  onClick={() =>
-                    setOpenSpecification(
-                      openSpecification === group.title ? null : group.title
-                    )
-                  }
-                >
-                  <span>{group.title}</span>
-                  <span className="specificationIcon">
-                    {openSpecification === group.title ? "−" : "+"}
-                  </span>
-                </button>
-
-                {openSpecification === group.title && (
-                  <div className="specificationContent">
-                    {group.items.length > 0 ? (
-                      group.items.map(([label, value]) => (
-                        <div className="specificationItem" key={label}>
-                          {(() => {
-                            const Icon = specificationIcons[label];
-                            return Icon ? <Icon size={18} strokeWidth={1.7} /> : null;
-                          })()}
-
-                          <span>{label}</span>
-                          <strong>{value}</strong>
-                        </div>
-                      ))
-                    ) : (
-                      <p className="specificationEmpty">
-                        Information coming soon.
-                      </p>
-                    )}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </section>
-
-
-
-        <section className="priceChartSection">
+      <section className="priceChartSection">
           <p>REMY AUTOS INVENTORY</p>
           <h2>Price Comparison</h2>
 
@@ -756,8 +773,10 @@ Please provide more information.`
           </p>
         </section>
 
-      </div>
 
+      <div className="vehicleDataLayout">
+
+      </div>
 
       <section className="vehicleFeatures">
 

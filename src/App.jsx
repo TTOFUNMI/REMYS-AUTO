@@ -16,6 +16,8 @@ import AdminVehicles from "./admin/AdminVehicles"
 import AdminLayout from "./admin/AdminLayout"
 import AdminEnquiries from "./admin/AdminEnquiries"
 import NotFound from './components/NotFound'
+import ScrollToTop from "./components/ScrollToTop"
+import AdminSettings from "./admin/AdminSettings"
 
 function Home() {
   return (
@@ -36,6 +38,7 @@ function Home() {
 function MainLayout() {
   return (
     <div className="thePage">
+      <ScrollToTop />
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
@@ -58,6 +61,7 @@ function App() {
         <Route path="dashboard" element={<AdminDashboard />} />
         <Route path="vehicles" element={<AdminVehicles />} />
         <Route path="enquiries" element={<AdminEnquiries />} />
+        <Route path="settings" element={<AdminSettings />} />
       </Route>
 
       <Route path="/*" element={<MainLayout />} />

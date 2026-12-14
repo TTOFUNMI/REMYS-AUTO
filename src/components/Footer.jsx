@@ -1,7 +1,35 @@
-
+import { useEffect, useState } from "react"
+import { supabase } from "../supabase"
 import "./styles/Footer.css"
 
 const Footer = () => {
+  const [socialLinks, setSocialLinks] = useState({
+    instagram_url: "",
+    tiktok_url: "",
+    facebook_url: ""
+  })
+
+  useEffect(() => {
+    const fetchSocialLinks = async () => {
+      const { data, error } = await supabase
+        .from("site_settings")
+        .select("instagram_url, tiktok_url, facebook_url")
+        .eq("id", 1)
+        .maybeSingle()
+
+      if (error) {
+        console.error("Error fetching social links:", error)
+        return
+      }
+
+      if (data) {
+        setSocialLinks(data)
+      }
+    }
+
+    fetchSocialLinks()
+  }, [])
+
   return (
     <footer className="footer">
       <div className="footerContent">
@@ -40,16 +68,31 @@ const Footer = () => {
 
         <div className="footerLinks">
           <h3>Follow Us</h3>
-          <a href="#" aria-label="Instagram">Instagram</a>
-          <a href="#" aria-label="TikTok">TikTok</a>
-          <a href="#" aria-label="Facebook">Facebook</a>
-        </div>
-      </div>
 
-      <div className="footerBottom">
-        <p>© {new Date().getFullYear()} Remy Autos. All rights reserved.</p>
-        <p>Find Your Next Drive.</p>
-      </div>
+          {socialLinks.instagram_url && (
+            <a href={socialLinks.instagram_url} target="_blank" rel="noopener noreferrer">
+              Instagram
+            </a>
+          )}
+
+          {socialLinks.tiktok_url && (
+            <a href={socialLinks.tiktok_url} target="_blank" rel="noopener noreferrer">
+              TikTok
+            </a>
+          )}
+
+          {socialLinks.facebook_url && (
+            <a href={socialLinks.facebook_url} target="_blank" rel="noopener noreferrer">
+              Facebook
+            </a>
+          )}
+        </div>
+
+        <div className="footerBottom">
+          <p>© {new Date().getFullYear()} Remy Autos. All rights reserved.</p>
+          <p>Find Your Next Drive.</p>
+        </div>
+        </div>
     </footer>
   )
 }

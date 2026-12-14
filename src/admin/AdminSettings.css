@@ -1,0 +1,183 @@
+.adminSettings {
+  width: 100%;
+}
+
+.adminSettings .adminPageHeading {
+  margin-bottom: 30px;
+}
+
+.adminPageHeading > p {
+  color: var(--accent-color);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.adminPageHeading h1 {
+  font-size: 30px;
+  margin: 8px 0;
+}
+
+.adminPageHeading span {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.settingsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.settingsForm {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.settingsCard {
+  padding: 26px;
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  background: var(--card-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.25s ease;
+}
+
+.settingsCard:hover {
+  border-color: var(--accent-color);
+}
+
+.settingsCard h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.settingsCard p {
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0 0 12px;
+}
+
+.settingsCard label {
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 8px;
+  color: var(--text-color);
+}
+
+.settingsCard input,
+.settingsCard textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--card-border);
+  border-radius: 9px;
+  background: var(--bg-color);
+  color: var(--text-color);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.settingsCard input:focus,
+.settingsCard textarea:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(217, 119, 54, 0.12);
+}
+
+.settingsCard textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.settingsCard input::placeholder,
+.settingsCard textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.saveSettingsButton {
+  margin-top: 25px;
+  padding: 14px 26px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent-color);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.saveSettingsButton:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+.saveSettingsButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.settingsMessage {
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.settingsMessage.success {
+  background: rgba(34, 197, 94, 0.12);
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.25);
+}
+
+.settingsMessage.error {
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+@media (max-width: 700px) {
+  .settingsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .adminPageHeading h1 {
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 800px) {
+  .settingsForm {
+    grid-template-columns: 1fr;
+  }
+
+  .settingsCard {
+    padding: 20px;
+  }
+
+  .saveSettingsButton {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .adminPageHeading h1 {
+    font-size: 24px;
+  }
+
+  .settingsCard h3 {
+    font-size: 16px;
+  }
+
+  .settingsCard input,
+  .settingsCard textarea {
+    font-size: 14px;
+  }
+}

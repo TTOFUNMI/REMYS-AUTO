@@ -31,7 +31,7 @@ const Navbar = () => {
     <nav className="navBox">
       <Link className="siteName" to="/">
         <span className="desktopBrand">Remys Autos</span>
-        <span className="mobileBrand">REMYS</span>
+        <span className="mobileBrand">R A</span>
       </Link>
 
       <ul className="navName">

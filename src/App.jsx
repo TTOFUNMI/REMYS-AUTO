@@ -18,6 +18,7 @@ import AdminEnquiries from "./admin/AdminEnquiries"
 import NotFound from './components/NotFound'
 import ScrollToTop from "./components/ScrollToTop"
 import AdminSettings from "./admin/AdminSettings"
+import SiteSEO from "./components/SiteSEO"
 
 function Home() {
   return (
@@ -39,6 +40,7 @@ function MainLayout() {
   return (
     <div className="thePage">
       <ScrollToTop />
+      <SiteSEO />
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />

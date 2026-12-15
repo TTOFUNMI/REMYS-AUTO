@@ -1,6 +1,35 @@
+import { useEffect, useState } from "react"
+import { supabase } from "../supabase"
 import "./styles/Contact.css"
 
 const Contacts = () => {
+  const [siteSettings, setSiteSettings] = useState({
+  phone: "",
+  email: "",
+  location: "",
+  whatsapp_number: ""
+})
+
+useEffect(() => {
+  const fetchSettings = async () => {
+    const { data, error } = await supabase
+      .from("site_settings")
+      .select("phone, email, location, whatsapp_number")
+      .eq("id", 1)
+      .maybeSingle()
+
+    if (error) {
+      console.error("Error fetching contact settings:", error)
+      return
+    }
+
+    if (data) {
+      setSiteSettings(data)
+    }
+  }
+
+  fetchSettings()
+}, [])
   return (
     <section className="contactSection" id="contact">
       <div className="contactHeading">
@@ -13,10 +42,10 @@ const Contacts = () => {
       </div>
 
       <div className="contactGrid">
-        <a href="mailto:Adeabayotofunmi33@gmail.com" className="contactCard">
+        <a href={`mailto:${siteSettings.email}`}className="contactCard">
           <span>✉</span>
           <h3>Email Us</h3>
-          <p>Adeabayotofunmi33@gmail.com</p>
+          <p>{siteSettings.email}</p>
         </a>
 
         <a href="tel:+2347045004251" className="contactCard">
@@ -37,7 +66,7 @@ const Contacts = () => {
         </a>
       </div>
 
-      <p className="contactLocation">Proudly serving Lagos, Nigeria.</p>
+      <p className="contactLocation">Proudly serving {siteSettings.location}.</p>
     </section>
   )
 }

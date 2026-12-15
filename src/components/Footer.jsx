@@ -3,17 +3,33 @@ import { supabase } from "../supabase"
 import "./styles/Footer.css"
 
 const Footer = () => {
-  const [socialLinks, setSocialLinks] = useState({
+  const [siteSettings, setSiteSettings] = useState({
+    phone: "",
+    email: "",
+    location: "",
+    whatsapp_number: "",
     instagram_url: "",
     tiktok_url: "",
-    facebook_url: ""
+    facebook_url: "",
+business_name: ""
   })
 
   useEffect(() => {
     const fetchSocialLinks = async () => {
       const { data, error } = await supabase
         .from("site_settings")
-        .select("instagram_url, tiktok_url, facebook_url")
+        .select(`
+  phone,
+  email,
+  location,
+  whatsapp_number,
+  instagram_url,
+  tiktok_url,
+  facebook_url,
+business_name
+`)
+
+
         .eq("id", 1)
         .maybeSingle()
 
@@ -23,7 +39,7 @@ const Footer = () => {
       }
 
       if (data) {
-        setSocialLinks(data)
+        setSiteSettings(data)
       }
     }
 
@@ -34,7 +50,7 @@ const Footer = () => {
     <footer className="footer">
       <div className="footerContent">
         <div className="footerBrand">
-          <h2>RemyAutos<span>.</span></h2>
+          <h2>{siteSettings.business_name || "RemyAutos"}<span>.</span></h2>
           <p>
             Helping you find the right vehicle.
             Quality listings, clear information and
@@ -52,47 +68,61 @@ const Footer = () => {
 
         <div className="footerLinks">
           <h3>Get In Touch</h3>
-          <a href="tel:+2347045004251">07045004251</a>
-          <a href="mailto:Adeabayotofunmi33@gmail.com">
-            Email Us
-          </a>
-          <a
-            href="https://wa.me/2347045004251"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            WhatsApp
-          </a>
-          <p>Lagos, Nigeria</p>
+
+          {siteSettings.phone && (
+            <a href={`tel:${siteSettings.phone}`}>
+              {siteSettings.phone}
+            </a>
+          )}
+
+          {siteSettings.email && (
+            <a href={`mailto:${siteSettings.email}`}>
+              Email Us
+            </a>
+          )}
+
+          {siteSettings.whatsapp_number && (
+            <a
+             href={`https://wa.me/${siteSettings.whatsapp_number}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp
+            </a>
+          )}
+
+          {siteSettings.location && (
+            <p>{siteSettings.location}</p>
+          )}
         </div>
 
         <div className="footerLinks">
           <h3>Follow Us</h3>
 
-          {socialLinks.instagram_url && (
-            <a href={socialLinks.instagram_url} target="_blank" rel="noopener noreferrer">
+          {siteSettings.instagram_url && (
+            <a href={siteSettings.instagram_url} target="_blank" rel="noopener noreferrer">
               Instagram
             </a>
           )}
 
-          {socialLinks.tiktok_url && (
-            <a href={socialLinks.tiktok_url} target="_blank" rel="noopener noreferrer">
+          {siteSettings.tiktok_url && (
+            <a href={siteSettings.tiktok_url} target="_blank" rel="noopener noreferrer">
               TikTok
             </a>
           )}
 
-          {socialLinks.facebook_url && (
-            <a href={socialLinks.facebook_url} target="_blank" rel="noopener noreferrer">
+          {siteSettings.facebook_url && (
+            <a href={siteSettings.facebook_url} target="_blank" rel="noopener noreferrer">
               Facebook
             </a>
           )}
         </div>
+      </div>
 
-        <div className="footerBottom">
-          <p>© {new Date().getFullYear()} Remy Autos. All rights reserved.</p>
-          <p>Find Your Next Drive.</p>
-        </div>
-        </div>
+      <div className="footerBottom">
+        <p>© {new Date().getFullYear()} Remy Autos. All rights reserved.</p>
+        <p>Find Your Next Drive.</p>
+      </div>
     </footer>
   )
 }

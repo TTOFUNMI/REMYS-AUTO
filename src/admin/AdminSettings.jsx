@@ -45,6 +45,7 @@ const AdminSettings = () => {
     }, [])
 
     const handleChange = (e) => {
+        setMessage({ text: "", type: "" })
         const { name, value } = e.target
 
         setSettings((previous) => ({

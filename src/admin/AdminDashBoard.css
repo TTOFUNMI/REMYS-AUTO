@@ -73,3 +73,255 @@
     grid-template-columns: 1fr;
   }
 }
+
+.recentVehicles {
+    margin-top: 35px;
+    padding: 25px;
+    background: var(--admin-card);
+    border: 1px solid var(--admin-border);
+    border-radius: 14px;
+}
+
+.sectionHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.sectionHeader h2 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.sectionHeader button {
+    background: transparent;
+    border: none;
+    color: #D97736;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.recentVehiclesList {
+    display: flex;
+    flex-direction: column;
+}
+
+.recentVehicleItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px 0;
+    border-bottom: 1px solid var(--admin-border);
+}
+
+.recentVehicleItem:last-child {
+    border-bottom: none;
+}
+
+.recentVehicleItem h3 {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.recentVehicleItem p {
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+.vehicleStatus {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.vehicleStatus.available {
+    background: rgba(34, 197, 94, 0.12);
+    color: #22c55e;
+}
+
+.vehicleStatus.reserved {
+    background: rgba(234, 179, 8, 0.12);
+    color: #eab308;
+}
+
+.vehicleStatus.sold {
+    background: rgba(239, 68, 68, 0.12);
+    color: #ef4444;
+}
+
+@media (max-width: 600px) {
+    .recentVehicles {
+        padding: 18px;
+    }
+
+    .recentVehicleItem h3 {
+        font-size: 13px;
+    }
+}
+
+.recentEnquiries {
+    margin-top: 25px;
+    padding: 25px;
+    background: var(--admin-card);
+    border: 1px solid var(--admin-border);
+    border-radius: 14px;
+}
+
+.recentEnquiriesList {
+    display: flex;
+    flex-direction: column;
+}
+
+.recentEnquiryItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px 0;
+    border-bottom: 1px solid var(--admin-border);
+}
+
+.recentEnquiryItem:last-child {
+    border-bottom: none;
+}
+
+.recentEnquiryItem h3 {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.recentEnquiryItem p {
+    font-size: 13px;
+    opacity: 0.7;
+    margin-top: 4px;
+}
+
+.enquiryStatus {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.enquiryStatus.new {
+    background: rgba(59, 130, 246, 0.12);
+    color: #3b82f6;
+}
+
+.enquiryStatus.contacted {
+    background: rgba(234, 179, 8, 0.12);
+    color: #eab308;
+}
+
+.enquiryStatus.interested {
+    background: rgba(217, 119, 54, 0.12);
+    color: #D97736;
+}
+
+.enquiryStatus.completed {
+    background: rgba(34, 197, 94, 0.12);
+    color: #22c55e;
+}
+
+.enquiryStatus.closed {
+    background: rgba(239, 68, 68, 0.12);
+    color: #ef4444;
+}
+
+@media (max-width: 600px) {
+    .recentEnquiries {
+        padding: 18px;
+    }
+
+    .recentEnquiryItem h3 {
+        font-size: 13px;
+    }
+}
+
+.quickActions {
+    margin-top: 25px;
+    padding: 25px;
+    background: var(--admin-card);
+    border: 1px solid var(--admin-border);
+    border-radius: 14px;
+}
+
+.quickActions .sectionHeader {
+    display: block;
+}
+
+.quickActions .sectionHeader h2 {
+    margin-bottom: 6px;
+}
+
+.quickActions .sectionHeader p {
+    font-size: 13px;
+    opacity: 0.65;
+}
+
+.quickActionsGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 22px;
+}
+
+.quickActionsGrid button {
+    text-align: left;
+    padding: 20px;
+    background: transparent;
+    border: 1px solid var(--admin-border);
+    border-radius: 12px;
+    color: inherit;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.quickActionsGrid button:hover {
+    border-color: #D97736;
+    transform: translateY(-3px);
+}
+
+.quickActionsGrid button span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    background: rgba(217, 119, 54, 0.12);
+    color: #D97736;
+    font-size: 23px;
+}
+
+.quickActionsGrid button h3 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.quickActionsGrid button p {
+    font-size: 12px;
+    opacity: 0.65;
+    line-height: 1.5;
+}
+
+@media (max-width: 800px) {
+    .quickActionsGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .quickActions {
+        padding: 18px;
+    }
+
+    .quickActionsGrid {
+        grid-template-columns: 1fr;
+    }
+}

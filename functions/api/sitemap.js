@@ -31,7 +31,9 @@ export async function onRequestGet({ request, env }) {
         // Automatically use the current website's domain
         const baseUrl = new URL(request.url).origin;
 
-        const vehicleUrls = vehicles.map((vehicle) => `
+        const vehicleUrls = vehicles
+            .filter((vehicle) => vehicle.id)
+            .map((vehicle) => `
             <url>
                 <loc>${baseUrl}/vehicle/${vehicle.id}</loc>
             </url>

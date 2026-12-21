@@ -16,7 +16,6 @@ const Navbar = () => {
   const { theme, toggleTheme } = useTheme()
   const [favouritesCount, setFavouritesCount] = useState(0);
 
-
   const location = useLocation();
 
   useEffect(() => {

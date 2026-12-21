@@ -82,8 +82,23 @@ const VehicleDetails = () => {
 
     canonical.setAttribute(
       "href",
-      `https://remys-auto.vercel.app/vehicle/${vehicle.id}`
+      `${window.location.origin}/vehicle/${vehicle.id}`
     );
+
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+
+    if (ogUrl) {
+      ogUrl.setAttribute(
+        "content",
+        `${window.location.origin}/vehicle/${vehicle.id}`
+      );
+    }
+
+    const ogImage = document.querySelector('meta[property="og:image"]');
+
+    if (ogImage && vehicle.images?.[0]) {
+      ogImage.setAttribute("content", vehicle.images[0]);
+    }
 
     const ogTitle = document.querySelector('meta[property="og:title"]');
 
@@ -117,8 +132,9 @@ const VehicleDetails = () => {
       "@context": "https://schema.org",
       "@type": "Product",
       name: `${vehicle.Year} ${vehicle.Carname}`,
+      sku: vehicle.stockNumber || String(vehicle.id),
       description: vehicle.description || `${vehicle.Carname} for sale in Lagos, Nigeria.`,
-      image: vehicle.images,
+      image: vehicle.images?.length ? vehicle.images : [vehicle.Image],
       address: {
         "@type": "PostalAddress",
         addressLocality: vehicle.location || "Lagos",
@@ -126,6 +142,10 @@ const VehicleDetails = () => {
       },
       brand: {
         "@type": "Brand",
+        name: vehicle.manufacturer || vehicle.Carname.split(" ")[0]
+      },
+      manufacturer: {
+        "@type": "Organization",
         name: vehicle.manufacturer || vehicle.Carname.split(" ")[0]
       },
       offers: {
@@ -137,8 +157,10 @@ const VehicleDetails = () => {
           : "https://schema.org/OutOfStock",
         itemCondition: vehicle.condition === "Brand New"
           ? "https://schema.org/NewCondition"
-          : "https://schema.org/UsedCondition",
-        url: `https://remys-auto.vercel.app/vehicle/${vehicle.id}`
+          : vehicle.condition === "Foreign Used" || vehicle.condition === "Nigerian Used"
+            ? "https://schema.org/UsedCondition"
+            : undefined,
+        url: `${window.location.origin}/vehicle/${vehicle.id}`
       }
     });
 
@@ -405,111 +427,111 @@ Please provide more information.`
       <section className="vehicleMain">
         <div className="vehicleLeftColumn">
 
-        <div className="vehicleGallery">
+          <div className="vehicleGallery">
 
-          <div className="mainVehicleImage">
-            <img
-              src={images[activeImage]}
-              alt={vehicle.Carname}
-              fetchPriority="high"
-              loading="eager"
-              decoding="async"
-            />
+            <div className="mainVehicleImage">
+              <img
+                src={images[activeImage]}
+                alt={vehicle.Carname}
+                fetchPriority="high"
+                loading="eager"
+                decoding="async"
+              />
 
-            <span className="galleryStock">
-              {vehicle.stockNumber}
-            </span>
+              <span className="galleryStock">
+                {vehicle.stockNumber}
+              </span>
+            </div>
+
+            <div className="vehicleThumbnails">
+              {images.map((image, index) => (
+                <button
+                  key={index}
+                  className={activeImage === index ? "activeThumbnail" : ""}
+                  onClick={() => setActiveImage(index)}
+                >
+                  <img
+                    src={image}
+                    alt={`${vehicle.Carname} ${index + 1}`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </button>
+              ))}
+            </div>
+
           </div>
 
-          <div className="vehicleThumbnails">
-            {images.map((image, index) => (
-              <button
-                key={index}
-                className={activeImage === index ? "activeThumbnail" : ""}
-                onClick={() => setActiveImage(index)}
-              >
-                <img
-                  src={image}
-                  alt={`${vehicle.Carname} ${index + 1}`}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </button>
-            ))}
-          </div>
+          <div className="mobileVehicleIntro">
+            <p className="summaryEyebrow">REMY AUTOS / VEHICLE DETAILS</p>
 
-        </div>
+            <h1>{vehicle.Carname}</h1>
 
-        <div className="mobileVehicleIntro">
-  <p className="summaryEyebrow">REMY AUTOS / VEHICLE DETAILS</p>
+            <button
+              className={`favouriteButton ${isFavourite ? "active" : ""}`}
+              onClick={handleFavourite}
+            >
+              {!isFavourite ? "♡" : "♥"}
+            </button>
 
-  <h1>{vehicle.Carname}</h1>
+            <p className="summaryYear">{vehicle.Year} MODEL</p>
 
-  <button
-    className={`favouriteButton ${isFavourite ? "active" : ""}`}
-    onClick={handleFavourite}
-  >
-    {!isFavourite ? "♡" : "♥"}
-  </button>
-
-  <p className="summaryYear">{vehicle.Year} MODEL</p>
-
-  <div className="summaryPrice">
-    <h2>{vehicle.Price}</h2>
-    {vehicle.negotiable && <span>Negotiable</span>}
-  </div>
-</div>
-
-         <section className="vehicleSpecifications">
-          <div className="specificationHeading">
-            <div>
-              <p>GET TO KNOW THE VEHICLE</p>
-              <h2>Specifications</h2>
+            <div className="summaryPrice">
+              <h2>{vehicle.Price}</h2>
+              {vehicle.negotiable && <span>Negotiable</span>}
             </div>
           </div>
 
-          <div className="specificationAccordion">
-            {specificationGroups.map((group) => (
-              <div className="specificationGroup" key={group.title}>
-                <button
-                  className="specificationToggle"
-                  onClick={() =>
-                    setOpenSpecification(
-                      openSpecification === group.title ? null : group.title
-                    )
-                  }
-                >
-                  <span>{group.title}</span>
-                  <span className="specificationIcon">
-                    {openSpecification === group.title ? "−" : "+"}
-                  </span>
-                </button>
-
-                {openSpecification === group.title && (
-                  <div className="specificationContent">
-                    {group.items.length > 0 ? (
-                      group.items.map(([label, value]) => (
-                        <div className="specificationItem" key={label}>
-                          {(() => {
-                            const Icon = specificationIcons[label];
-                            return Icon ? <Icon size={18} strokeWidth={1.7} /> : null;
-                          })()}
-
-                          <span>{label}</span>
-                          <strong>{value}</strong>
-                        </div>
-                      ))
-                    ) : (
-                      <p className="specificationEmpty">
-                        Information coming soon.
-                      </p>
-                    )}
-                  </div>
-                )}
+          <section className="vehicleSpecifications">
+            <div className="specificationHeading">
+              <div>
+                <p>GET TO KNOW THE VEHICLE</p>
+                <h2>Specifications</h2>
               </div>
-            ))}
-          </div>
-        </section>
+            </div>
+
+            <div className="specificationAccordion">
+              {specificationGroups.map((group) => (
+                <div className="specificationGroup" key={group.title}>
+                  <button
+                    className="specificationToggle"
+                    onClick={() =>
+                      setOpenSpecification(
+                        openSpecification === group.title ? null : group.title
+                      )
+                    }
+                  >
+                    <span>{group.title}</span>
+                    <span className="specificationIcon">
+                      {openSpecification === group.title ? "−" : "+"}
+                    </span>
+                  </button>
+
+                  {openSpecification === group.title && (
+                    <div className="specificationContent">
+                      {group.items.length > 0 ? (
+                        group.items.map(([label, value]) => (
+                          <div className="specificationItem" key={label}>
+                            {(() => {
+                              const Icon = specificationIcons[label];
+                              return Icon ? <Icon size={18} strokeWidth={1.7} /> : null;
+                            })()}
+
+                            <span>{label}</span>
+                            <strong>{value}</strong>
+                          </div>
+                        ))
+                      ) : (
+                        <p className="specificationEmpty">
+                          Information coming soon.
+                        </p>
+                      )}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </section>
         </div>
 
         <div className="vehicleSummary">
@@ -644,134 +666,134 @@ Please provide more information.`
       </section>
 
       <section className="priceChartSection">
-          <p>REMY AUTOS INVENTORY</p>
-          <h2>Price Comparison</h2>
+        <p>REMY AUTOS INVENTORY</p>
+        <h2>Price Comparison</h2>
 
-          <span className="chartVehicleName">
-            {vehicle.bodyType} listings · Lowest to highest
-          </span>
+        <span className="chartVehicleName">
+          {vehicle.bodyType} listings · Lowest to highest
+        </span>
 
-          {chartVehicles.length > 1 ? (
+        {chartVehicles.length > 1 ? (
 
-            <div className="lineChart">
+          <div className="lineChart">
 
-              <div className="chartSelectedInfo">
-                {selectedChartVehicle ? (
-                  <>
-                    <span>{selectedChartVehicle.Year} {selectedChartVehicle.Carname}</span>
-                    <strong>{formatPrice(selectedChartVehicle.numericPrice)}</strong>
-                  </>
-                ) : (
-                  <>
-                    <span>{vehicle.Carname}</span>
-                    <strong>{vehicle.Price}</strong>
-                  </>
-                )}
-              </div>
+            <div className="chartSelectedInfo">
+              {selectedChartVehicle ? (
+                <>
+                  <span>{selectedChartVehicle.Year} {selectedChartVehicle.Carname}</span>
+                  <strong>{formatPrice(selectedChartVehicle.numericPrice)}</strong>
+                </>
+              ) : (
+                <>
+                  <span>{vehicle.Carname}</span>
+                  <strong>{vehicle.Price}</strong>
+                </>
+              )}
+            </div>
 
-              <div className="chartScroll">
-                <div className="chartPlot">
+            <div className="chartScroll">
+              <div className="chartPlot">
 
-                  <div className="chartYAxis">
-                    <span>{formatPrice(highestPrice)}</span>
-                    <span>{formatPrice(highestPrice * 0.75)}</span>
-                    <span>{formatPrice(highestPrice * 0.5)}</span>
-                    <span>{formatPrice(highestPrice * 0.25)}</span>
-                    <span>₦0</span>
-                  </div>
-                  <div className="chartGraphColumn">
+                <div className="chartYAxis">
+                  <span>{formatPrice(highestPrice)}</span>
+                  <span>{formatPrice(highestPrice * 0.75)}</span>
+                  <span>{formatPrice(highestPrice * 0.5)}</span>
+                  <span>{formatPrice(highestPrice * 0.25)}</span>
+                  <span>₦0</span>
+                </div>
+                <div className="chartGraphColumn">
 
-                    <div className="chartGraphArea">
+                  <div className="chartGraphArea">
 
-                      <svg
-                        viewBox="0 0 600 260"
-                        preserveAspectRatio="none"
-                      >
-                        {[30, 80, 130, 180, 230].map((y) => (
-                          <line
-                            key={y}
-                            x1="0"
-                            y1={y}
-                            x2="600"
-                            y2={y}
-                            className="chartGridLine"
-                          />
-                        ))}
-
-                        <defs>
-                          <linearGradient id="chartAreaGradient" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="var(--text-color)" stopOpacity="0.25" />
-                            <stop offset="100%" stopColor="var(--text-color)" stopOpacity="0" />
-                          </linearGradient>
-                        </defs>
-
-                        <polygon
-                          points={`0,260 ${chartPoints.map((point) => `${point.x},${point.y}`).join(" ")} 600,260`}
-                          fill="url(#chartAreaGradient)"
+                    <svg
+                      viewBox="0 0 600 260"
+                      preserveAspectRatio="none"
+                    >
+                      {[30, 80, 130, 180, 230].map((y) => (
+                        <line
+                          key={y}
+                          x1="0"
+                          y1={y}
+                          x2="600"
+                          y2={y}
+                          className="chartGridLine"
                         />
+                      ))}
 
-                        <polyline
-                          points={chartPoints.map((point) => `${point.x},${point.y}`).join(" ")}
-                          className="chartLine"
-                        />
+                      <defs>
+                        <linearGradient id="chartAreaGradient" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stopColor="var(--text-color)" stopOpacity="0.25" />
+                          <stop offset="100%" stopColor="var(--text-color)" stopOpacity="0" />
+                        </linearGradient>
+                      </defs>
 
-                        {chartPoints.map((point) => (
-                          <circle
-                            key={point.id}
-                            cx={point.x}
-                            cy={point.y}
-                            r={point.id === vehicle.id ? 7 : 4}
-                            className={
-                              point.id === vehicle.id
-                                ? "chartActivePoint"
-                                : "chartPoint"
-                            }
-                          />
-                        ))}
-                      </svg>
+                      <polygon
+                        points={`0,260 ${chartPoints.map((point) => `${point.x},${point.y}`).join(" ")} 600,260`}
+                        fill="url(#chartAreaGradient)"
+                      />
+
+                      <polyline
+                        points={chartPoints.map((point) => `${point.x},${point.y}`).join(" ")}
+                        className="chartLine"
+                      />
 
                       {chartPoints.map((point) => (
-                        <button
+                        <circle
                           key={point.id}
-                          className={`chartPointButton ${selectedChartVehicle?.id === point.id ? "selected" : ""
-                            }`}
-                          style={{
-                            left: `${(point.x / 600) * 100}%`,
-                            top: `${(point.y / 260) * 100}%`
-                          }}
-                          onClick={() => setSelectedChartVehicle(point)}
-                          aria-label={`${point.Carname}, ${formatPrice(point.numericPrice)}`}
+                          cx={point.x}
+                          cy={point.y}
+                          r={point.id === vehicle.id ? 7 : 4}
+                          className={
+                            point.id === vehicle.id
+                              ? "chartActivePoint"
+                              : "chartPoint"
+                          }
                         />
                       ))}
+                    </svg>
 
-                    </div>
-
-                    <div className="lineChartLabels">
-                      {chartPoints.map((point) => (
-                        <div key={point.id} className="chartLabel" style={{
+                    {chartPoints.map((point) => (
+                      <button
+                        key={point.id}
+                        className={`chartPointButton ${selectedChartVehicle?.id === point.id ? "selected" : ""
+                          }`}
+                        style={{
                           left: `${(point.x / 600) * 100}%`,
-                        }}>
-                          <strong>{formatPrice(point.numericPrice)}</strong>
-                          <span>{point.Carname}</span>
-                        </div>
-                      ))}
-                    </div>
+                          top: `${(point.y / 260) * 100}%`
+                        }}
+                        onClick={() => setSelectedChartVehicle(point)}
+                        aria-label={`${point.Carname}, ${formatPrice(point.numericPrice)}`}
+                      />
+                    ))}
+
+                  </div>
+
+                  <div className="lineChartLabels">
+                    {chartPoints.map((point) => (
+                      <div key={point.id} className="chartLabel" style={{
+                        left: `${(point.x / 600) * 100}%`,
+                      }}>
+                        <strong>{formatPrice(point.numericPrice)}</strong>
+                        <span>{point.Carname}</span>
+                      </div>
+                    ))}
                   </div>
                 </div>
               </div>
             </div>
+          </div>
 
-          ) : (
-            <div className="chartNotice">
-              <span>Not enough comparable listings yet</span>
-              <p>More listings will appear here as our inventory grows.</p>
-            </div>
-          )}
+        ) : (
+          <div className="chartNotice">
+            <span>Not enough comparable listings yet</span>
+            <p>More listings will appear here as our inventory grows.</p>
+          </div>
+        )}
 
-          <p className="chartDisclaimer">
-            Prices are based on current Remy Autos asking prices, not historical market movements.
-          </p>
-        </section>
+        <p className="chartDisclaimer">
+          Prices are based on current Remy Autos asking prices, not historical market movements.
+        </p>
+      </section>
 
 
       <div className="vehicleDataLayout">

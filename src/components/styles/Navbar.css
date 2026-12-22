@@ -395,12 +395,23 @@
   }
 }
 
-@media (max-width: 1100px) {
-  .navContact {
-    display: none;
+@media (max-width: 1200px) and (min-width: 801px) {
+  .navBox {
+    gap: 8px;
+    padding: 14px 18px;
   }
 
-  .navBox {
-    grid-template-columns: auto 1fr auto;
+  .desktopNav .navName {
+    gap: 4px;
+  }
+
+  .desktopNav .navName a {
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+
+  .navContact {
+    padding: 9px 12px;
+    font-size: 12px;
   }
 }

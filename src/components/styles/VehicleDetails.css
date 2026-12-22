@@ -309,7 +309,7 @@
   opacity: .55;
 }
 
-.vehicleSummary h1 {
+.vehicleSummary h2 {
   margin: 22px 0 5px;
   font-size: clamp(32px, 3.5vw, 46px);
   letter-spacing: -1.5px;
@@ -567,7 +567,7 @@
   }
 
   .vehicleSummary > .summaryEyebrow,
-  .vehicleSummary > h1,
+  .vehicleSummary > h2,
   .vehicleSummary > .favouriteButton,
   .vehicleSummary > .summaryYear,
   .vehicleSummary > .summaryPrice {

@@ -432,7 +432,7 @@ Please provide more information.`
             <div className="mainVehicleImage">
               <img
                 src={images[activeImage]}
-                alt={vehicle.Carname}
+                alt={`${vehicle.Year} ${vehicle.Carname} for sale in Lagos, Nigeria`}
                 fetchPriority="high"
                 loading="eager"
                 decoding="async"
@@ -538,7 +538,7 @@ Please provide more information.`
 
           <p className="summaryEyebrow">REMY AUTOS / VEHICLE DETAILS</p>
 
-          <h1>{vehicle.Carname}</h1>
+          <h2>{vehicle.Carname}</h2>
           <button className={`favouriteButton ${isFavourite ? "active" : ""}`} onClick={() => handleFavourite()}>{!isFavourite ? "♡" : "♥"}</button>
           <p className="summaryYear">{vehicle.Year} MODEL</p>
 

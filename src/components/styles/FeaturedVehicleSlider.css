@@ -7,7 +7,7 @@
 
 .featuredSlide {
   width: 100%;
-  min-height: 620px;
+  min-height: 600px;
   position: relative;
   display: flex;
   align-items: flex-end;
@@ -131,7 +131,7 @@ color: white;
 
 @media (max-width: 700px) {
   .featuredSlide {
-    min-height: 500px;
+    min-height: 450px;
     border-radius: 12px;
   }
 

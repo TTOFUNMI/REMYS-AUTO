@@ -14,65 +14,77 @@ import {
 
 const Navbar = () => {
   const { theme, toggleTheme } = useTheme()
-  const [favouritesCount, setFavouritesCount] = useState(0);
 
   const location = useLocation();
 
-  useEffect(() => {
-    const storedFavourites =
-      JSON.parse(localStorage.getItem("favourites")) || [];
-
-    setFavouritesCount(storedFavourites.length);
-  }, [location.pathname]);
-
-
   return (
-    <nav className="navBox">
-      <Link className="siteName" to="/">
-        <span className="desktopBrand">Remys Autos</span>
-        <span className="mobileBrand">R A</span>
-      </Link>
+    <>
+      <nav className="navBox">
+        <Link className="siteName" to="/">
+          <img
+            src="/image/Glossy Remy Autos Chrome Logo.png"
+            alt="Remys Autos"
+            className="navLogo"
+          />
+        </Link>
 
-      <ul className="navName">
-        <li>
-          <Link to="/vehicles">
-            <CarFront size={17} />
-            Vehicles
-          </Link>
-        </li>
+        <nav className="desktopNav" aria-label="Desktop navigation">
+          <ul className="navName">
+            <li><Link to="/vehicles"><CarFront size={17} />Vehicles</Link></li>
+            <li><a href="/#about"><Info size={17} />About</a></li>
+            <li><a href="/#contact"><Phone size={17} />Contact</a></li>
+            <li><NavLink to="/favourites"><Heart size={17} />Favourites</NavLink></li>
+          </ul>
+        </nav>
 
-        <li>
-          <a href="/#about">
-            <Info size={17} />
-            About
+        <div className="navActions">
+          <button
+            className="themeToggle"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+          >
+            {theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}
+          </button>
+
+          <a href="/#contact" className="navContact">
+            Contact Us
           </a>
-        </li>
+        </div>
+      </nav>
 
-        <li>
-          <a href="/#contact">
-            <Phone size={17} />
-            Contact
-          </a>
-        </li>
+      <nav className="mobileNav" aria-label="Main navigation">
+        <ul className="navName">
+          <li>
+            <Link to="/vehicles">
+              <CarFront size={17} />
+              Vehicles
+            </Link>
+          </li>
 
-        <li>
-          <NavLink to="/favourites">
-            <Heart size={17} />
-            <span className="favouritesText">Favourites</span>
-            <span className="favouritesTextNumber">{favouritesCount}</span>
-          </NavLink>
-        </li>
-      </ul>
+          <li>
+            <a href="/#about">
+              <Info size={17} />
+              About
+            </a>
+          </li>
 
-      <button
-        className="themeToggle"
-        onClick={toggleTheme}
-        aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-        title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-      >
-        {theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}
-      </button>
-    </nav>
+          <li>
+            <a href="/#contact">
+              <Phone size={17} />
+              Contact
+            </a>
+          </li>
+
+          <li>
+            <NavLink to="/favourites">
+              <Heart size={17} />
+              <span className="favouritesText">Favourites</span>
+            </NavLink>
+          </li>
+        </ul>
+      </nav>
+    </>
   )
 }
 

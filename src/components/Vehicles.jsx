@@ -85,7 +85,7 @@ const Vehicles = ({ featuredOnly = false }) => {
         <p className="sectionEyebrow">THE REMY AUTOS COLLECTION</p>
         <h2 className="featuredCars">Featured Vehicles</h2>
         <p className="sectionSubtitle">
-          Discover carefully selected vehicles for your next journey.
+          Explore quality SUVs, luxury cars and affordable vehicles for sale in Lagos, Nigeria.
         </p>
       </div>
       )}
@@ -95,7 +95,7 @@ const Vehicles = ({ featuredOnly = false }) => {
             <p className="sectionEyebrow">THE REMY AUTOS COLLECTION</p>
             <h2 className="featuredCars">Vehicle Collections</h2>
             <p className="sectionSubtitle">
-              Discover carefully selected vehicles for your next journey.
+              Browse our available cars for sale in Lagos, including SUVs, sedans and luxury vehicles.
             </p>
           </div>
           <div className="vehicleSearch">
@@ -170,7 +170,7 @@ const Vehicles = ({ featuredOnly = false }) => {
           </div>
         </div>
       )}
-      <p>
+      <p aria-live="polite">
         {loading
           ? "Loading vehicles..."
           : displayedVehicles.length > 0

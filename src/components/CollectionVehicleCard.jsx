@@ -8,7 +8,7 @@ const CollectionVehicleCard = ({ vehicle, onRemove }) => {
             <div className="collectionVehicleImage">
                 <img
                     src={vehicle.Image}
-                    alt={vehicle.Carname}
+                    alt={`${vehicle.Year} ${vehicle.Carname} for sale in Lagos, Nigeria`}
                     loading="lazy"
                     decoding="async"
                 />

@@ -7,8 +7,8 @@ const Hero = () => {
         <p className="heroEyebrow">WELCOME TO REMY AUTOS</p>
 
         <h1>
-          Find Your Next
-          <span> Drive.</span>
+          Find Quality Cars
+          <span> in Lagos.</span>
         </h1>
 
         <p className="heroDescription">
@@ -30,8 +30,8 @@ const Hero = () => {
       <div className="heroVisual">
         <img
           className="heroImage"
-          src="/image/remy-autos-logo.png.png"
-          alt="Mercedes-Benz GLE 63 S"
+          src="/image/GLC 200 4MATIC 2018_04 side view.jpg"
+          alt="Luxury Mercedes-Benz SUV at Remys Autos in Lagos Nigeria"
         />
       </div>
     </section>

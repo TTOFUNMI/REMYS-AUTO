@@ -394,3 +394,13 @@
     display: flex;
   }
 }
+
+@media (max-width: 1100px) {
+  .navContact {
+    display: none;
+  }
+
+  .navBox {
+    grid-template-columns: auto 1fr auto;
+  }
+}

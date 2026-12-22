@@ -9,12 +9,7 @@ const AdminLayout = () => {
 
     return (
         <div className="adminLayout">
-            {menuOpen && (
-                <div
-                    className="adminOverlay"
-                    onClick={() => setMenuOpen(false)}
-                />
-            )}
+           
             <aside className={`adminSidebar ${menuOpen ? "showSidebar" : ""}`}>
                 <h2>REMY AUTOS</h2>
 

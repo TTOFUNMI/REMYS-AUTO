@@ -393,6 +393,20 @@
   .mobileNav {
     display: flex;
   }
+
+  .navActions {
+  gap: 6px;
+}
+
+.navContact {
+  display: inline-flex;
+  padding: 7px 9px;
+  font-size: 11px;
+}
+
+.navLogo {
+  width: 85px;
+}
 }
 
 @media (max-width: 1200px) and (min-width: 801px) {
